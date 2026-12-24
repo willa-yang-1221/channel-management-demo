@@ -1,83 +1,749 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>渠道管理系统</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>渠道管理系统 V2.1</title>
 <style>
-:root{--bg:#f5f7fb;--panel:#fff;--line:#e8edf4;--text:#172033;--muted:#7d8798;--blue:#356df3;--blue2:#edf3ff;--green:#16a36a;--orange:#e99a35;--red:#e45d62;--shadow:0 8px 28px rgba(28,45,82,.07)}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:224px;background:#fff;color:#647187;border-right:1px solid #e8edf4;padding:22px 14px;flex-shrink:0}.brand{display:flex;align-items:center;gap:10px;color:#172033;font-weight:700;font-size:17px;padding:4px 10px 28px}.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6ea0ff,#356df3);display:grid;place-items:center;color:white}.nav-label{font-size:11px;color:#7888a4;padding:12px 12px 7px;letter-spacing:1px}.nav-item{padding:11px 12px;border-radius:8px;margin:3px 0;display:flex;gap:11px;align-items:center;color:#c0cbe0}.nav-item.active{background:#edf3ff;color:#356df3}.nav-item .ico{width:18px;text-align:center}.side-bottom{position:absolute;bottom:20px;color:#8797b2;font-size:12px;padding:0 12px}.main{flex:1;min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.crumb{color:var(--muted)}.crumb b{color:var(--text);font-weight:600}.user{display:flex;align-items:center;gap:10px;color:#4d596c}.avatar{width:30px;height:30px;border-radius:50%;background:#e5edff;color:#356df3;display:grid;place-items:center;font-weight:700}.content{padding:26px 30px 42px;max-width:1800px;margin:auto}.page-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}.page-head h1{font-size:22px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px}.btn{padding:8px 14px;border-radius:7px;border:1px solid #dce3ed;background:#fff;color:#48556b}.btn:hover{border-color:#9bb7ff;color:var(--blue)}.btn.primary{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 3px 8px #356df333}.btn.small{padding:5px 10px;font-size:12px}.btn.ghost{border:0;color:var(--blue);background:transparent;padding:4px 7px}.btn.danger{color:var(--red)}.filter-panel,.table-panel,.panel{background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 8px #1b315008}.filter-panel{padding:17px 18px;margin-bottom:16px}.filters{display:grid;grid-template-columns:repeat(4,minmax(145px,1fr));gap:13px 16px}.field label{display:block;color:#687489;font-size:12px;margin-bottom:6px}.field input,.field select,.field textarea,.control{width:100%;height:35px;border:1px solid #dfe5ee;border-radius:6px;padding:0 10px;background:#fff;color:#263248;outline:none}.field textarea{height:76px;padding:8px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7da2ff;box-shadow:0 0 0 3px #356df315}.filter-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.table-head{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.table-head strong{font-size:15px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{font-size:12px;color:#7b8799;font-weight:600;background:#fafbfd;text-align:left;padding:12px 13px;border-bottom:1px solid var(--line)}td{padding:13px;border-bottom:1px solid #eef1f5;color:#435067;font-size:13px}tbody tr:hover{background:#fbfcff}.channel-name{color:#26354e;font-weight:600}.id{font-size:11px;color:#9aa4b3;margin-top:3px}.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:#f0f3f8;color:#647187;font-size:11px}.tag.green{background:#e8f7f0;color:#159363}.tag.orange{background:#fff4e5;color:#c78325}.tag.red{background:#fff0f0;color:#d75c62}.tag.blue{background:#edf3ff;color:#356df3}.link{color:var(--blue);cursor:pointer}.pb-tip{display:inline-flex;gap:4px;color:var(--blue);cursor:help}.quick-add{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;align-items:center;margin-top:16px;padding:14px;background:#f8faff;border:1px solid #e8edf7;border-radius:8px}.quick-add input,.quick-add select{width:100%;min-width:0}.quick-add .btn{justify-self:start;white-space:nowrap}.quick-add input{height:32px;border:1px solid #dfe5ee;border-radius:6px;padding:0 8px;min-width:100px}.actions{min-width:450px}.table-wrap{overflow:auto}.actions{display:flex;gap:2px;align-items:center}.pagination{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;color:#8a94a4;font-size:12px}.pages{display:flex;gap:5px}.pages button{width:28px;height:28px;border-radius:5px;background:#fff;border:1px solid var(--line);color:#667085}.pages button.current{background:var(--blue);color:white;border-color:var(--blue)}.overlay{display:none;position:fixed;inset:0;background:#15233b66;z-index:20;justify-content:flex-end}.overlay.show{display:flex}.drawer{height:100%;width:min(980px,94vw);background:#f7f9fc;box-shadow:-12px 0 40px #14213a22;display:flex;flex-direction:column;animation:slide .2s ease}@keyframes slide{from{transform:translateX(30px);opacity:.7}to{transform:none;opacity:1}}.drawer-head{padding:18px 24px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.drawer-head h2{font-size:18px;margin:0}.drawer-body{padding:18px 24px;overflow:auto;flex:1}.drawer-foot{padding:13px 24px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.section{background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:14px;overflow:hidden}.section-title{padding:12px 16px;border-bottom:1px solid #edf0f5;font-weight:650;display:flex;justify-content:space-between;align-items:center}.section-body{padding:16px}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px}.span2{grid-column:span 2}.span3{grid-column:1/-1}.required:after{content:' *';color:#e45d62}.checkrow{display:flex;gap:15px;align-items:center;flex-wrap:wrap;min-height:35px}.checkrow label{display:flex;align-items:center;gap:6px;color:#48556b}.checkrow input{accent-color:var(--blue)}.inline-table{width:100%;border:1px solid var(--line);border-radius:7px;overflow:hidden}.inline-table th,.inline-table td{padding:8px 9px}.inline-table input,.inline-table select{height:31px;border:1px solid #e1e6ee;border-radius:5px;padding:0 7px;width:100%;min-width:90px}.pb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pb-grid input{width:100%;height:34px;border:1px solid #dfe5ee;border-radius:6px;padding:0 9px}.muted{color:var(--muted);font-size:12px}.upload{border:1px dashed #cbd5e3;border-radius:7px;padding:12px;color:#7c8799;display:flex;align-items:center;gap:10px}.upload input{max-width:190px}.subtabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px}.subtabs button{padding:8px 13px;background:transparent;color:#758196;border-bottom:2px solid transparent}.subtabs button.active{color:var(--blue);border-color:var(--blue);font-weight:600}.metric-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px}.metric small{color:#8993a3}.metric strong{display:block;font-size:21px;margin-top:5px;color:#26354e}.chart-box{background:#fff;border:1px solid var(--line);border-radius:9px;padding:15px;margin-bottom:13px}.chart-title{font-weight:600;margin-bottom:10px}.chart{width:100%;height:190px}.chart svg{width:100%;height:100%;overflow:visible}.chart text{font-size:10px;fill:#9aa4b3}.data-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.chips{display:flex;gap:7px}.chips label{padding:6px 10px;border:1px solid var(--line);border-radius:6px;color:#59667a}.chips input{accent-color:var(--blue)}.modal{display:none;position:fixed;inset:0;background:#15233b66;z-index:40;align-items:center;justify-content:center}.modal.show{display:flex}.modal-card{background:white;width:min(1360px,98vw);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}.modal-head,.modal-foot{padding:15px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-foot{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end;gap:8px}.modal-body{padding:22px 24px;max-height:88vh;min-height:55vh;overflow:auto}.modal-body .field.span3{display:block;width:100%;margin:0}.modal-body .field.span3>label{font-size:16px;color:#667085;margin:0 0 12px}.modal-body .field.span3 .inline-table{width:100%;overflow-x:auto}.modal-body .field.span3 .inline-table table{width:100%;table-layout:fixed}.modal-body .field.span3 .inline-table th{font-size:14px;padding:13px 15px}.modal-body .field.span3 .inline-table td{padding:10px 15px}.modal-body .field.span3 .inline-table input{height:42px;font-size:14px;min-width:0}.modal-body .field.span3>.btn{margin-top:12px!important;margin-right:6px}.modal-body .section{margin-bottom:0}.modal-body .section-body{padding:22px}.modal-body .form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tree{padding:8px 15px}.tree ul{list-style:none;margin:0;padding-left:23px}.tree li{padding:7px 0;color:#4b5870}.tree input{accent-color:var(--blue);margin-right:8px}.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:#1e2d46;color:white;padding:10px 18px;border-radius:7px;z-index:80;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.empty{text-align:center;padding:25px;color:#9aa4b3}.pillcount{color:#356df3;background:#edf3ff;border-radius:12px;padding:2px 7px;font-size:11px}.close{font-size:22px;background:transparent;color:#8490a2}.detail-value{color:#29384f}.readonly input,.readonly select,.readonly textarea{background:#f7f8fa;color:#768195;pointer-events:none}
-@media(max-width:1100px){.sidebar{width:190px}.filters{grid-template-columns:repeat(3,1fr)}.form-grid{grid-template-columns:repeat(2,1fr)}.metric-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){.sidebar{display:none}.content{padding:18px 12px}.topbar{padding:0 14px}.filters{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.span2,.span3{grid-column:auto}.metric-grid{grid-template-columns:repeat(2,1fr)}.page-head{gap:12px}.page-head .btn{white-space:nowrap}}
-</style></head>
-<body><div class="app"><aside class="sidebar"><div class="brand"><span class="brand-mark">◈</span> Growth Console</div><div class="nav-item active"><span class="ico">◎</span>渠道管理</div></aside><main class="main"><header class="topbar"><div class="crumb">业务管理　/　<b>渠道管理</b></div><div class="user"><span>帮助中心</span><span class="avatar">林</span>林一凡　⌄</div></header><div class="content"><div class="page-head"><div><h1>渠道管理</h1><div class="sub">统一管理合作渠道、商务信息及投放表现</div></div><button class="btn primary" onclick="openForm()">＋ 新增渠道</button></div>
-<div class="filter-panel"><div class="filters">
-<div class="field"><label>渠道名称 / ID</label><input id="fName" placeholder="输入渠道名称或ID"></div><div class="field"><label>合作状态</label><select id="fStatus"><option value="">全部状态</option><option>合作中</option><option>已暂停</option></select></div><div class="field"><label>Wish List</label><input id="fWish" list="appOptions" placeholder="搜索 App ID"><datalist id="appOptions"><option value="com.game.alpha"><option value="com.shop.beta"><option value="com.video.gamma"></datalist></div><div class="field"><label>Block List</label><input id="fBlock" placeholder="搜索 App ID"></div>
-<div class="field"><label>渠道类型</label><select id="fType"><option value="">全部类型</option><option>XDJ</option><option>DDJ</option><option>EMU</option><option>激励流量</option><option>ZJ</option><option>程序化流量</option></select></div><div class="field"><label>MMP</label><select id="fMmp"><option value="">全部 MMP</option><option>Appsflyer</option><option>Adjust</option><option>Singular</option><option>Others</option></select></div><div class="field"><label>收益等级</label><select id="fProfit"><option value="">全部等级</option><option>高</option><option>中</option><option>低</option></select></div><div class="field"><label>被拒风险</label><select id="fRisk"><option value="">全部风险</option><option>高</option><option>中</option><option>低</option></select></div></div><div class="filter-actions"><button class="btn" onclick="resetFilters()">重置</button><button class="btn primary" onclick="filterRows()">查询</button></div></div>
-<div class="table-panel"><div class="table-head"><div><strong>渠道列表</strong> <span class="pillcount" id="count">6 条</span></div><div><button class="btn small" onclick="toast('已导出当前列表（演示）')">⇩ 导出</button></div></div><div class="table-wrap"><table><thead><tr><th>渠道名称 / ID</th><th>渠道类型</th><th>地区 & 单价</th><th>MMP</th><th>Wish List</th><th>Block List</th><th>收益等级</th><th>被拒风险</th><th>PB 地址</th><th>负责人</th><th>接入时间</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pagination"><span>显示 <b id="shown">6</b> 条记录</span><div class="pages"><button>‹</button><button class="current">1</button><button>2</button><button>›</button></div></div></div></div></main></div>
-<div class="overlay" id="formOverlay"><div class="drawer"><div class="drawer-head"><h2 id="formTitle">新增渠道</h2><button class="close" onclick="closeDrawer()">×</button></div><div class="drawer-body" id="formBody"><div class="section"><div class="section-title">01　基本信息</div><div class="section-body"><div class="form-grid">
-<div class="field"><label class="required">渠道名称</label><input id="cName" placeholder="请输入渠道名称"></div><div class="field"><label class="required">渠道类型</label><select id="cType"><option value="">请选择</option><option>XDJ</option><option>DDJ</option><option>EMU</option><option>激励流量</option><option>ZJ</option><option>程序化流量</option></select></div><div class="field"><label>官网地址</label><input id="cUrl" placeholder="https://"></div>
-<div class="field span3"><label>MMP（多选）</label><div class="checkrow" id="cMmp"><label><input type="checkbox" value="Appsflyer"> Appsflyer</label><label><input type="checkbox" value="Adjust"> Adjust</label><label><input type="checkbox" value="Singular"> Singular</label><label><input type="checkbox" value="Others"> Others</label></div></div>
-<div class="field"><label>收益等级</label><select id="cProfit"><option value="">请选择</option><option>高</option><option>中</option><option>低</option></select></div><div class="field"><label>被拒风险</label><select id="cRisk"><option value="">请选择</option><option>高</option><option>中</option><option>低</option></select></div><div class="field"><label>合作状态</label><select id="cStatus"><option>合作中</option><option>已暂停</option></select></div><div class="field span3"><label>备注</label><textarea id="cNote" placeholder="请输入备注信息"></textarea></div>
-<div class="field span3"><label>地区 & 单价</label><div class="inline-table"><table><thead><tr><th>国家</th><th>APP</th><th>CPI 单价</th><th>CPA 单价</th><th>CPS 比例</th><th></th></tr></thead><tbody id="priceRows"></tbody></table></div><button class="btn small" style="margin-top:8px" onclick="addPriceRow()">＋ Add</button> <button class="btn small" style="margin-top:8px" onclick="document.getElementById('priceImport').click()">⇧ 批量导入</button><input id="priceImport" type="file" accept=".csv,.xlsx" hidden onchange="importFile(this,'地区单价')"></div>
-<div class="field span3"><label>PB 地址</label><div class="pb-grid"><div><span class="muted">Install</span><input id="pbInstall" placeholder="Install PB URL"></div><div><span class="muted">Event</span><input id="pbEvent" placeholder="Event PB URL"></div><div><span class="muted">Reject</span><input id="pbReject" placeholder="Reject PB URL"></div></div></div></div></div></div>
-<div class="section"><div class="section-title">02　商务信息</div><div class="section-body"><div class="form-grid">
-<div class="field"><label class="required">签约主体</label><select id="cEntity"><option value="">请选择签约主体</option><option>ABC Media Pte. Ltd.</option><option>Example Technology Ltd.</option><option>集团总部</option></select></div><div class="field"><label class="required">负责人</label><select id="cOwner"><option value="">请选择负责人</option><option>林一凡</option><option>王小明</option><option>陈佳</option><option>Sarah</option></select></div><div class="field"><label>渠道主体</label><input id="cPartner" placeholder="请输入渠道主体"></div>
-<div class="field"><label>付款方式</label><select id="cPay"><option>后付</option><option>预付</option></select></div><div class="field"><label>账期</label><select id="cTerm"><option>Net30</option><option>Net45</option><option>Net60</option><option>Net15</option><option>即时结算</option></select></div><div class="field"><label>结算币种</label><select id="cCurrency"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>CNY</option></select></div>
-<div class="field span3"><label>POC 联系方式</label><div class="inline-table"><table><thead><tr><th>POC 姓名</th><th>邮箱</th><th>其他联系方式</th><th></th></tr></thead><tbody id="pocRows"></tbody></table></div><button class="btn small" style="margin-top:8px" onclick="addPocRow()">＋ Add</button></div>
-<div class="field span3"><label>合同原件上传</label><div class="upload">⇧ <span>上传合同原件</span><input type="file" multiple onchange="showFiles(this,'contractFiles')"><span class="muted" id="contractFiles">支持 PDF、DOC、DOCX</span></div></div><div class="field"><label>合同有效期</label><input id="cContractDate" type="date"></div>
-<div class="field span3"><label>其他资质文件</label><div class="inline-table"><table><thead><tr><th>资质类型</th><th>文件</th><th>对应有效期</th><th></th></tr></thead><tbody id="certRows"></tbody></table></div><button class="btn small" style="margin-top:8px" onclick="addCertRow()">＋ 添加资质</button></div><div class="field span3"><label>其他信息备注</label><textarea id="cBizNote" placeholder="补充商务信息"></textarea></div></div></div></div>
-<div class="section"><div class="section-title">03　Wish List <span class="muted">支持 App ID 模糊搜索及批量导入</span></div><div class="section-body"><div class="field" style="max-width:340px;margin-bottom:12px"><input id="wishSearch" placeholder="⌕ 搜索 App ID" oninput="searchMini('wishRows',this.value)"></div><div class="inline-table"><table><thead><tr><th>App ID</th><th>国家</th><th>MMP</th><th>录入时间</th><th>备注</th><th></th></tr></thead><tbody id="wishRows"></tbody></table></div><button class="btn small" style="margin-top:8px" onclick="addMiniRow('wishRows')">＋ 添加</button> <button class="btn small" style="margin-top:8px" onclick="document.getElementById('wishImport').click()">⇧ 批量导入</button><input id="wishImport" type="file" accept=".csv,.xlsx" hidden onchange="importFile(this,'Wish List')"></div></div>
-<div class="section"><div class="section-title">04　Block List <span class="muted">支持 App ID 模糊搜索及批量导入</span></div><div class="section-body"><div class="field" style="max-width:340px;margin-bottom:12px"><input id="blockSearch" placeholder="⌕ 搜索 App ID" oninput="searchMini('blockRows',this.value)"></div><div class="inline-table"><table><thead><tr><th>App ID</th><th>国家</th><th>MMP</th><th>录入时间</th><th>备注</th><th></th></tr></thead><tbody id="blockRows"></tbody></table></div><button class="btn small" style="margin-top:8px" onclick="addMiniRow('blockRows')">＋ 添加</button> <button class="btn small" style="margin-top:8px" onclick="document.getElementById('blockImport').click()">⇧ 批量导入</button><input id="blockImport" type="file" accept=".csv,.xlsx" hidden onchange="importFile(this,'Block List')"></div></div>
-</div><div class="drawer-foot"><button class="btn" onclick="closeDrawer()">取消</button><button class="btn primary" onclick="saveChannel()">保存</button></div></div></div>
-<div class="overlay" id="dataOverlay"><div class="drawer" style="width:min(1080px,96vw)"><div class="drawer-head"><div><h2 id="dataTitle">渠道数据</h2><div class="muted">核心投放指标与趋势表现</div></div><button class="close" onclick="closeData()">×</button></div><div class="drawer-body"><div class="data-toolbar"><div class="chips"><label><input type="radio" name="range" value="7" checked onchange="updateCharts()"> 近7天</label><label><input type="radio" name="range" value="14" onchange="updateCharts()"> 近14天</label><label><input type="radio" name="range" value="30" onchange="updateCharts()"> 近30天</label></div><div class="chips"><label><input type="checkbox" checked class="typecheck" value="CTV" onchange="updateCharts()"> CTV</label><label><input type="checkbox" checked class="typecheck" value="CTA" onchange="updateCharts()"> CTA</label><label><input type="checkbox" checked class="typecheck" value="VTA" onchange="updateCharts()"> VTA</label></div></div><div class="metric-grid" id="metrics"></div><div class="chart-box"><div class="chart-title">发送趋势 <span class="muted">· 总发送 / 成功发送 / 失败发送</span></div><div class="chart" id="sendChart"></div></div><div class="chart-box"><div class="chart-title">效果趋势 <span class="muted">· 安装 / 事件 / Revenue / CR / ER / Payout / ROI</span></div><div class="chart" id="effectChart"></div></div><div class="table-panel"><div class="table-head"><strong>数据明细</strong><span class="muted">按日期汇总</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>投放类型</th><th>总发送</th><th>成功发送</th><th>失败发送</th><th>安装</th><th>事件</th><th>Revenue</th><th>CR</th><th>ER</th><th>Payout</th><th>ROI</th></tr></thead><tbody id="dataRows"></tbody></table></div></div></div></div></div>
-<div class="modal" id="genericModal"><div class="modal-card"><div class="modal-head"><b id="modalTitle">详情</b><button class="close" onclick="closeModal()">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"><button class="btn" onclick="closeModal()">关闭</button></div></div></div><div class="toast" id="toast"></div>
-<script>
-let channels=[
-{id:'CH-0001',name:'优量互动',type:'激励流量',countries:'US、GB、DE +2',mmp:['Appsflyer','Adjust'],wish:128,block:12,profit:'高',risk:'低',owner:'林一凡',date:'2026-10-12',status:'合作中',pb:['https://pb.example.com/install','https://pb.example.com/event','https://pb.example.com/reject'],prices:[{country:'US',app:'All Apps',cpi:'2.50',cpa:'5.00',cps:'15%'}],wishRows:[],blockRows:[]},
-{id:'CH-0002',name:'星河科技',type:'XDJ',countries:'JP、KR、TW',mmp:['Adjust'],wish:86,block:4,profit:'中',risk:'中',owner:'王小明',date:'2026-09-28',status:'合作中',pb:['https://x.com/i','https://x.com/e','https://x.com/r'],prices:[],wishRows:[],blockRows:[]},
-{id:'CH-0003',name:'AdNova Network',type:'程序化流量',countries:'US、CA、AU',mmp:['Singular','Others'],wish:243,block:31,profit:'高',risk:'高',owner:'陈佳',date:'2026-09-16',status:'已暂停',pb:['https://a.com/i','https://a.com/e','https://a.com/r'],prices:[],wishRows:[],blockRows:[]},
-{id:'CH-0004',name:'蓝鲸传媒',type:'DDJ',countries:'FR、DE',mmp:['Appsflyer'],wish:56,block:8,profit:'低',risk:'低',owner:'Sarah',date:'2026-08-21',status:'合作中',pb:['','',''],prices:[],wishRows:[],blockRows:[]},
-{id:'CH-0005',name:'橙子出海',type:'EMU',countries:'BR、MX、AR',mmp:['Adjust','Singular'],wish:172,block:19,profit:'中',risk:'中',owner:'王小明',date:'2026-07-09',status:'合作中',pb:['','',''],prices:[],wishRows:[],blockRows:[]},
-{id:'CH-0006',name:'Peak Performance',type:'ZJ',countries:'IN、ID、TH',mmp:['Others'],wish:34,block:2,profit:'高',risk:'低',owner:'林一凡',date:'2026-06-18',status:'合作中',pb:['','',''],prices:[],wishRows:[],blockRows:[]}
-];let editing=-1,viewOnly=false;
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function badge(v){let cls=v==='高'?'red':v==='中'?'orange':v==='低'?'green':v==='合作中'?'green':v==='已暂停'?'orange':'blue';return `<span class="tag ${cls}">${esc(v||'-')}</span>`}
-function renderRows(list=channels){let body=document.getElementById('rows');body.innerHTML=list.map(c=>{let i=channels.indexOf(c),priceCount=(c.prices||[]).filter(x=>x.country||x.app).length;return `<tr><td><div class="channel-name">${esc(c.name)}</div><div class="id">${c.id}</div></td><td>${badge(c.type)}</td><td><span class="link" onclick="openPriceModal(${i})">${priceCount||c.countries?.split(/[、,+]/).filter(Boolean).length||0}</span></td><td>${c.mmp.map(x=>`<span class="tag">${esc(x)}</span>`).join(' ')||'—'}</td><td><span class="link" onclick="openListModal(${i},'wish')">${c.wishRows?.length||c.wish||0}</span></td><td><span class="link" onclick="openListModal(${i},'block')">${c.blockRows?.length||c.block||0}</span></td><td>${badge(c.profit)}</td><td>${badge(c.risk)}</td><td><button class="btn small" onclick="openPBModal(${i})">查看</button></td><td>${esc(c.owner)}</td><td>${c.date}</td><td><div class="actions"><button class="btn ghost" onclick="openRecord(${i})">操作记录</button><button class="btn ghost" onclick="openApplications(${i})">申请记录</button><button class="btn ghost" onclick="openForm(${i},true)">详情</button><button class="btn ghost" onclick="openForm(${i})">编辑</button><button class="btn ghost" onclick="openData(${i})">数据</button><button class="btn ghost" onclick="openDept(${i})">部门分配</button></div></td></tr>`}).join('');document.getElementById('count').textContent=list.length+' 条';document.getElementById('shown').textContent=list.length}
+:root{--bg:#f5f7fb;--card:#fff;--line:#e7ecf3;--text:#202b3c;--muted:#8490a1;--blue:#356df3;--bluebg:#edf3ff;--green:#15966a;--orange:#c78325;--red:#d85d65;--shadow:0 5px 22px rgba(32,52,85,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled,input:disabled{cursor:not-allowed;opacity:.55}
+.app{display:flex;min-height:100vh}.sidebar{width:232px;background:#fff;border-right:1px solid var(--line);padding:20px 14px;flex-shrink:0}.brand{font-size:17px;font-weight:750;padding:5px 10px 26px;display:flex;align-items:center;gap:10px}.brand i{width:31px;height:31px;border-radius:9px;background:linear-gradient(135deg,#6c9bff,#356df3);color:#fff;display:grid;place-items:center;font-style:normal}.group{font-size:12px;color:#9aa4b2;padding:8px 12px;font-weight:650}.nav{padding:11px 12px;margin:4px 0;border-radius:8px;color:#596579;cursor:pointer;display:flex;gap:10px;align-items:center}.nav:hover{background:#f6f8fc}.nav.active{background:var(--bluebg);color:var(--blue);font-weight:650}.nav .ico{width:18px;text-align:center}.main{flex:1;min-width:0}.topbar{height:62px;background:#fff;border-bottom:1px solid var(--line);padding:0 27px;display:flex;align-items:center;justify-content:space-between}.crumb{color:var(--muted)}.crumb b{color:var(--text)}.user{color:#667085}.content{padding:24px 27px 40px;max-width:1850px;margin:auto}.head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:17px;gap:12px}.head h1{font-size:22px;margin:0 0 4px}.head h2{font-size:17px;margin:0 0 4px}.muted{color:var(--muted);font-size:12px}.panel{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:15px;box-shadow:0 2px 7px rgba(32,52,85,.025);overflow:hidden}.filters{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:12px;padding:16px}.field label{display:block;color:#687489;font-size:12px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;height:36px;border:1px solid #dce3ed;border-radius:6px;padding:0 9px;background:#fff;color:#344054;outline:none}.field textarea{height:70px;padding:8px}.field input:focus,.field select:focus{border-color:#8eafff;box-shadow:0 0 0 3px #356df315}.field select[multiple]{height:88px;padding:4px}.btn{border:1px solid #dce3ed;background:#fff;color:#475467;border-radius:7px;padding:8px 13px}.btn:hover{border-color:#9db7ff;color:var(--blue)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.sm{padding:5px 9px;font-size:12px}.btn.ghost{border:0;background:transparent;color:var(--blue);padding:4px 6px}.btn.danger{color:var(--red)}.filterfoot{display:flex;justify-content:flex-end;gap:8px;padding:0 16px 14px}.tablehead{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{background:#fafbfd;color:#7b8798;text-align:left;font-size:12px;font-weight:650;padding:11px;border-bottom:1px solid var(--line)}td{padding:11px;border-bottom:1px solid #eef1f5;font-size:13px;color:#475467}tbody tr:hover{background:#fbfcff}.tag{background:#edf3ff;color:var(--blue);border-radius:20px;padding:3px 8px;font-size:11px}.tag.green{background:#e8f7f0;color:var(--green)}.tag.orange{background:#fff4e5;color:var(--orange)}.tag.red{background:#fff0f0;color:var(--red)}.tag.gray{background:#f0f2f5;color:#687489}.countlink{border:0;background:transparent;color:var(--blue);font-weight:700;cursor:pointer}.actions{display:flex;gap:2px;white-space:nowrap}.pagination{display:flex;justify-content:space-between;padding:13px 16px;color:#8a94a4;font-size:12px}.subnav{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px;margin:-2px 0 17px}.tab{padding:8px 16px;border:1px solid transparent;background:transparent;border-radius:7px;color:#687489}.tab.active{background:var(--bluebg);border-color:#dce7ff;color:var(--blue);font-weight:650}.metricgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:15px}.metric{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px}.metric small{color:#8993a3}.metric strong{display:block;font-size:22px;margin-top:5px;color:#26354e}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chartbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px}.chartbox h3{font-size:14px;margin:0 0 12px}.chartbox svg{width:100%;height:190px}.legend{display:flex;gap:14px;flex-wrap:wrap;color:#667085;font-size:12px;margin-top:7px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.barrow{display:grid;grid-template-columns:115px 1fr 55px;gap:8px;align-items:center;margin:10px 0;font-size:12px}.bar{height:9px;background:#edf1f7;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#5484f5;border-radius:10px}.dashfilters{display:flex;gap:12px;flex-wrap:wrap;padding:15px;align-items:end}.dashfilters .field{min-width:180px;flex:1}.highlight{background:#edf3ff!important;color:#2459d6;font-weight:750}.modal{display:none;position:fixed;inset:0;background:#14213a66;z-index:30;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modalcard{background:white;border-radius:12px;width:min(1050px,97vw);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow)}.modalhead,.modalfoot{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalfoot{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end;gap:8px}.modalbody{padding:18px;overflow:auto}.close{border:0;background:transparent;font-size:22px;color:#8893a4}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.span3{grid-column:1/-1}.section{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:13px}.section h3{margin:0 0 12px;font-size:14px}.switchrow{display:flex;align-items:center;gap:10px;height:36px}.switch{position:relative;width:42px;height:23px;display:inline-block}.switch input{display:none}.slider{position:absolute;inset:0;background:#cbd2dc;border-radius:20px;transition:.2s}.slider:before{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}.switch input:checked+.slider{background:var(--blue)}.switch input:checked+.slider:before{transform:translateX(19px)}.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#24334a;color:white;padding:10px 18px;border-radius:8px;display:none;z-index:60}.toast.show{display:block}.empty{text-align:center;color:#98a2b3;padding:24px}
+@media(max-width:1100px){.filters{grid-template-columns:repeat(2,1fr)}.metricgrid{grid-template-columns:repeat(3,1fr)}.twocol{grid-template-columns:1fr}}@media(max-width:700px){.sidebar{width:185px}.content{padding:15px}.filters{grid-template-columns:1fr}.metricgrid{grid-template-columns:repeat(2,1fr)}.topbar{padding:0 14px}.formgrid{grid-template-columns:1fr}.span3{grid-column:auto}}
 
-function filterRows(){let n=document.getElementById('fName').value.toLowerCase(),s=document.getElementById('fStatus').value,t=document.getElementById('fType').value,m=document.getElementById('fMmp').value,p=document.getElementById('fProfit').value,r=document.getElementById('fRisk').value,w=document.getElementById('fWish').value.toLowerCase(),b=document.getElementById('fBlock').value.toLowerCase();renderRows(channels.filter(c=>(!n||c.name.toLowerCase().includes(n)||c.id.toLowerCase().includes(n))&&(!s||c.status===s)&&(!t||c.type===t)&&(!m||c.mmp.includes(m))&&(!p||c.profit===p)&&(!r||c.risk===r)&&(!w||c.wishRows.some(x=>x.app.toLowerCase().includes(w))||String(c.wish).includes(w))&&(!b||c.blockRows.some(x=>x.app.toLowerCase().includes(b))||String(c.block).includes(b))))}
-function resetFilters(){['fName','fStatus','fType','fMmp','fProfit','fRisk','fWish','fBlock'].forEach(id=>document.getElementById(id).value='');renderRows()}
-function openForm(i=-1,read=false){editing=i;viewOnly=read;let c=i<0?null:channels[i];document.getElementById('formTitle').textContent=read?'渠道详情':i<0?'新增渠道':'编辑渠道';let ids=['cName','cType','cUrl','cProfit','cRisk','cStatus','cNote','pbInstall','pbEvent','pbReject','cEntity','cOwner','cPartner','cPay','cTerm','cCurrency','cContractDate','cBizNote'];let vals=c?{cName:c.name,cType:c.type,cUrl:c.url||'',cProfit:c.profit,cRisk:c.risk,cStatus:c.status,cNote:c.note||'',pbInstall:c.pb[0],pbEvent:c.pb[1],pbReject:c.pb[2],cOwner:c.owner,cEntity:c.entity||'',cPartner:c.partner||'',cPay:c.pay||'后付',cTerm:c.term||'Net30',cCurrency:c.currency||'USD',cContractDate:c.contractDate||'',cBizNote:c.bizNote||''}:{cName:'',cType:'',cUrl:'',cProfit:'',cRisk:'',cStatus:'合作中',cNote:'',pbInstall:'',pbEvent:'',pbReject:'',cOwner:'',cEntity:'',cPartner:'',cPay:'后付',cTerm:'Net30',cCurrency:'USD',cContractDate:'',cBizNote:''};ids.forEach(id=>document.getElementById(id).value=vals[id]??'');document.querySelectorAll('#cMmp input').forEach(x=>x.checked=!!c&&c.mmp.includes(x.value));document.getElementById('priceRows').innerHTML='';document.getElementById('pocRows').innerHTML='';document.getElementById('certRows').innerHTML='';(c?.prices?.length?c.prices:[{}]).forEach(addPriceRow);(c?.pocs?.length?c.pocs:[{}]).forEach(addPocRow);(c?.certs||[]).forEach(addCertRow);document.getElementById('wishRows').innerHTML='';document.getElementById('blockRows').innerHTML='';(c?.wishRows||[]).forEach(x=>addMiniRow('wishRows',x));(c?.blockRows||[]).forEach(x=>addMiniRow('blockRows',x));document.getElementById('formBody').classList.toggle('readonly',read);document.querySelectorAll('#formBody input,#formBody select,#formBody textarea,#formBody button').forEach(el=>{if(read)el.disabled=true;else el.disabled=false});document.querySelector('.drawer-foot').style.display=read?'none':'flex';document.getElementById('formOverlay').classList.add('show')}
-function closeDrawer(){document.getElementById('formOverlay').classList.remove('show')}
-function addPriceRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="国家/地区" value="${esc(v.country||'')}"></td><td><input placeholder="APP" value="${esc(v.app||'')}"></td><td><input placeholder="CPI" type="number" step="0.01" value="${esc(v.cpi||'')}"></td><td><input placeholder="CPA" type="number" step="0.01" value="${esc(v.cpa||'')}"></td><td><input placeholder="%" value="${esc(v.cps||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;document.getElementById('priceRows').appendChild(tr)}
-function addPocRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="POC 姓名" value="${esc(v.name||'')}"></td><td><input placeholder="邮箱" value="${esc(v.email||'')}"></td><td><input placeholder="电话 / IM" value="${esc(v.other||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;document.getElementById('pocRows').appendChild(tr)}
-function addCertRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><select><option ${v.type==='媒体资质'?'selected':''}>媒体资质</option><option ${v.type==='主体资质'?'selected':''}>主体资质</option><option ${v.type==='税务资质'?'selected':''}>税务资质</option><option ${v.type==='其他证件'?'selected':''}>其他证件</option></select></td><td><input type="file"></td><td><input type="date" value="${esc(v.date||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;document.getElementById('certRows').appendChild(tr)}
-function addMiniRow(id,v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="App ID" value="${esc(v.app||'')}"></td><td><input placeholder="国家" value="${esc(v.country||'')}"></td><td><select><option>Appsflyer</option><option>Adjust</option><option>Singular</option><option>Others</option></select></td><td><input type="date" value="${esc(v.date||'2026-12-18')}"></td><td><input placeholder="备注" value="${esc(v.note||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;if(v.mmp)tr.querySelector('select').value=v.mmp;document.getElementById(id).appendChild(tr)}
-function searchMini(id,q){document.querySelectorAll('#'+id+' tr').forEach(tr=>tr.style.display=tr.cells[0].querySelector('input').value.toLowerCase().includes(q.toLowerCase())?'':'none')}
-function saveChannel(){let name=document.getElementById('cName').value.trim(),type=document.getElementById('cType').value,entity=document.getElementById('cEntity').value,owner=document.getElementById('cOwner').value;if(!name||!type||!entity||!owner){toast('请填写必填项：渠道名称、渠道类型、签约主体、负责人');return}let c=editing<0?{id:'CH-'+String(Date.now()).slice(-6),date:'2026-12-18',wish:0,block:0,wishRows:[],blockRows:[]}:channels[editing];Object.assign(c,{name,type,url:document.getElementById('cUrl').value,profit:document.getElementById('cProfit').value,risk:document.getElementById('cRisk').value,status:document.getElementById('cStatus').value,note:document.getElementById('cNote').value,mmp:[...document.querySelectorAll('#cMmp input:checked')].map(x=>x.value),pb:['pbInstall','pbEvent','pbReject'].map(id=>document.getElementById(id).value),owner,entity,partner:document.getElementById('cPartner').value,pay:document.getElementById('cPay').value,term:document.getElementById('cTerm').value,currency:document.getElementById('cCurrency').value,contractDate:document.getElementById('cContractDate').value,bizNote:document.getElementById('cBizNote').value,prices:[...document.querySelectorAll('#priceRows tr')].map(tr=>{let a=[...tr.querySelectorAll('input')].map(x=>x.value);return{country:a[0],app:a[1],cpi:a[2],cpa:a[3],cps:a[4]}}),pocs:[...document.querySelectorAll('#pocRows tr')].map(tr=>[...tr.querySelectorAll('input')].map(x=>x.value)),certs:[...document.querySelectorAll('#certRows tr')].map(tr=>({type:tr.querySelector('select').value,date:tr.querySelector('input[type=date]').value})),wishRows:readMini('wishRows'),blockRows:readMini('blockRows')});c.wish=c.wishRows.length||c.wish;c.block=c.blockRows.length||c.block;if(editing<0)channels.unshift(c);closeDrawer();renderRows();toast('渠道信息已保存')}
-function readMini(id){return [...document.querySelectorAll('#'+id+' tr')].map(tr=>{let a=[...tr.querySelectorAll('input')];return{app:a[0].value,country:a[1].value,mmp:tr.querySelector('select').value,date:a[2].value,note:a[3].value}}).filter(x=>x.app)}
-let movedSection=null,movedPlaceholder=null,sectionSave=null;
-function openModal(title,html){restoreMovedSection();document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modalFoot').innerHTML='<button class="btn" onclick="closeModal()">关闭</button>';document.getElementById('genericModal').classList.add('show')}
-function openFormSectionModal(i,kind){let c=channels[i],isPrice=kind==='price',section=isPrice?document.getElementById('priceRows').closest('.field'):document.getElementById(kind==='wish'?'wishRows':'blockRows').closest('.section');
- if(!section)return;let title=isPrice?'地区 & 单价':kind==='wish'?'Wish List':'Block List';
- let tbodyId=isPrice?'priceRows':kind==='wish'?'wishRows':'blockRows';let tbody=document.getElementById(tbodyId);tbody.innerHTML='';
- if(isPrice){(c.prices&&c.prices.length?c.prices:[{}]).forEach(addPriceRow)}else (c[kind+'Rows']||[]).forEach(x=>addMiniRow(tbodyId,x));
- if(kind==='wish'||kind==='block'){let search=document.getElementById(kind+'Search');if(search)search.value='';}
- movedSection=section;movedPlaceholder=document.createComment('section-placeholder');section.parentNode.insertBefore(movedPlaceholder,section);
- document.getElementById('modalTitle').textContent=title+' · '+c.name;let body=document.getElementById('modalBody');body.innerHTML='';body.appendChild(section);
- document.getElementById('modalFoot').innerHTML='<button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveFormSection('+i+',\''+kind+'\')">保存</button>';
- document.getElementById('genericModal').classList.add('show');}
-function restoreMovedSection(){if(movedSection&&movedPlaceholder&&movedPlaceholder.parentNode){movedPlaceholder.parentNode.insertBefore(movedSection,movedPlaceholder);movedPlaceholder.remove()}movedSection=null;movedPlaceholder=null}
-function saveFormSection(i,kind){let c=channels[i];if(kind==='price'){c.prices=[...document.querySelectorAll('#priceRows tr')].map(tr=>{let a=[...tr.querySelectorAll('input')].map(x=>x.value);return{country:a[0],app:a[1],cpi:a[2],cpa:a[3],cps:a[4]}}).filter(x=>x.country||x.app)}else{c[kind+'Rows']=readMini(kind+'Rows');c[kind]=c[kind+'Rows'].length}renderRows();closeModal();toast('已保存'+(kind==='price'?'地区 & 单价':kind==='wish'?'Wish List':'Block List'))}
-function closeModal(){document.getElementById('genericModal').classList.remove('show');restoreMovedSection()}
-function openRecord(i){let c=channels[i];openModal('操作记录 · '+c.name,`<table><thead><tr><th>操作人</th><th>操作内容</th><th>操作时间</th></tr></thead><tbody><tr><td>${esc(c.owner)}</td><td>更新渠道商务信息</td><td>2026-12-16 15:32:08</td></tr><tr><td>系统管理员</td><td>创建渠道档案</td><td>${c.date} 10:21:16</td></tr></tbody></table>`)}
-function openApplications(i){let c=channels[i];openModal('申请记录 · '+c.name,`<table><thead><tr><th>名称</th><th>申请人</th><th>提交时间</th><th>审批时间</th><th>审批状态</th><th>详情</th></tr></thead><tbody><tr><td>渠道接入申请</td><td>${esc(c.owner)}</td><td>2026-10-10 11:20</td><td>2026-10-11 16:40</td><td>${badge('已通过')}</td><td><a class="link" onclick="closeModal();openForm(${i},true)">查看详情</a></td></tr><tr><td>价格调整申请</td><td>王小明</td><td>2026-11-03 09:12</td><td>—</td><td>${badge('审批中')}</td><td><a class="link" onclick="closeModal();openForm(${i},true)">查看详情</a></td></tr></tbody></table>`)}
-function openListModal(i,type){openFormSectionModal(i,type)}
-function removeQuickList(i,type,n){let id=type==='wish'?'wishRows':'blockRows';document.querySelectorAll('#'+id+' tr')[n]?.remove();saveFormSection(i,type)}
-function openPriceModal(i){openFormSectionModal(i,'price')}
-function quickAddPrice(i){addPriceRow();}
-function removePrice(i,n){document.querySelectorAll('#priceRows tr')[n]?.remove()}
-function openPBModal(i){let c=channels[i];openModal('PB 地址 · '+c.name,`<div class="section-body"><p><b>Install</b><br><a class="link" href="${esc(c.pb[0])}" target="_blank">${esc(c.pb[0]||'未配置')}</a></p><p><b>Event</b><br><a class="link" href="${esc(c.pb[1])}" target="_blank">${esc(c.pb[1]||'未配置')}</a></p><p><b>Reject</b><br><a class="link" href="${esc(c.pb[2])}" target="_blank">${esc(c.pb[2]||'未配置')}</a></p></div>`)}
-function openDept(i){let c=channels[i];openModal('部门分配 · '+c.name,`<div class="tree"><label><input type="checkbox" id="allDept"> 全部部门</label><ul><li><label><input type="checkbox" class="dept"> 增长业务中心</label><ul><li><label><input type="checkbox" class="dept"> 海外商务部</label></li><li><label><input type="checkbox" class="dept"> 渠道运营部</label></li><li><label><input type="checkbox" class="dept"> 效果营销部</label></li></ul></li><li><label><input type="checkbox" class="dept"> 产品中心</label><ul><li><label><input type="checkbox" class="dept"> 商业化产品部</label></li></ul></li></ul></div><div class="muted">勾选部门后点击保存即可完成分配（演示交互）。</div><button class="btn primary" style="margin-top:14px" onclick="closeModal();toast('部门分配已保存')">保存分配</button>`);document.getElementById('allDept').onchange=e=>document.querySelectorAll('.dept').forEach(x=>x.checked=e.target.checked)}
-function openData(i){let c=channels[i];document.getElementById('dataTitle').textContent='渠道数据 · '+c.name;document.getElementById('dataOverlay').classList.add('show');updateCharts()}function closeData(){document.getElementById('dataOverlay').classList.remove('show')}
-function chartSvg(id,series){let w=900,h=175,colors=['#356df3','#16a36a','#e99a35','#9b7be8','#e45d62','#16a7b6','#68758b'];let max=Math.max(...series.flatMap(s=>s.v))*1.15||1;let lines=series.map((s,k)=>{let pts=s.v.map((v,i)=>`${35+i*(w-65)/(s.v.length-1)},${h-25-v/max*(h-55)}`).join(' ');return `<polyline points="${pts}" fill="none" stroke="${colors[k%colors.length]}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`}).join('');let labels=series[0].v.map((_,i)=>`<text x="${35+i*(w-65)/(series[0].v.length-1)}" y="${h-5}" text-anchor="middle">${i+1}日</text>`).join('');let grid=[0,1,2,3].map(i=>`<line x1="30" y1="${20+i*40}" x2="${w}" y2="${20+i*40}" stroke="#edf0f5"/>`).join('');return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${grid}${lines}${labels}</svg><div class="muted" style="display:flex;gap:16px;flex-wrap:wrap">${series.map((s,k)=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${colors[k%colors.length]};margin-right:5px"></i>${s.n}</span>`).join('')}</div>`}
-function updateCharts(){let days=+(document.querySelector('input[name=range]:checked')?.value||7),types=[...document.querySelectorAll('.typecheck:checked')].map(x=>x.value);let mult=Math.max(1,types.length)/3;let vals=n=>Array.from({length:days},(_,i)=>Math.round((n*(.65+Math.sin(i*.8)*.16+i/days*.35))*mult));document.getElementById('metrics').innerHTML=[['总发送','128,640'],['成功发送','121,806'],['失败发送','6,834'],['安装','8,426'],['事件','31,205'],['Revenue','$18,642'],['CR','6.92%'],['ER','3.71'],['Payout','$12,306'],['ROI','1.51']].map(x=>`<div class="metric"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');document.getElementById('sendChart').innerHTML=chartSvg('',[{n:'总发送',v:vals(18000)},{n:'成功发送',v:vals(16900)},{n:'失败发送',v:vals(1100)}]);document.getElementById('effectChart').innerHTML=chartSvg('',[{n:'安装',v:vals(1200)},{n:'事件',v:vals(4500)},{n:'Revenue',v:vals(2600)},{n:'CR',v:vals(800)},{n:'ER',v:vals(1200)},{n:'Payout',v:vals(1700)},{n:'ROI',v:vals(900)}]);document.getElementById('dataRows').innerHTML=Array.from({length:Math.min(days,10)},(_,i)=>`<tr><td>2026-12-${String(18-i).padStart(2,'0')}</td><td>${types.join(' / ')||'—'}</td><td>18,240</td><td>17,310</td><td>930</td><td>1,204</td><td>4,458</td><td>$2,663</td><td>6.97%</td><td>3.71</td><td>$1,758</td><td>1.51</td></tr>`).join('')}
-function importFile(input,label){if(input.files.length)toast(`已选择 ${input.files[0].name}，${label}批量导入为演示流程`);input.value=''}function showFiles(input,id){document.getElementById(id).textContent=[...input.files].map(x=>x.name).join('、')||'未选择文件'}function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
-renderRows();addPriceRow();addPocRow();
+.drawer-overlay{display:none;position:fixed;inset:0;background:#14213a66;z-index:35;justify-content:flex-end}
+.drawer-overlay.show{display:flex}.drawer{height:100%;width:min(1120px,96vw);background:#f7f9fc;display:flex;flex-direction:column;box-shadow:-12px 0 36px #14213a22}
+.drawer-head,.drawer-foot{padding:16px 24px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer-foot{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end;gap:9px}.drawer-body{padding:18px 24px;overflow:auto;flex:1}
+.form-section{background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:14px;overflow:hidden}
+.form-section-title{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:650}.form-section-body{padding:16px}
+.inline-table{width:100%;border:1px solid var(--line);border-radius:7px;overflow:auto}.inline-table th,.inline-table td{padding:8px 9px}
+.inline-table input,.inline-table select{height:34px;border:1px solid #dce3ed;border-radius:6px;padding:0 8px;min-width:90px;width:100%}
+.uploadbox{border:1px dashed #cbd5e3;border-radius:8px;padding:14px;display:flex;align-items:center;gap:12px;color:#687489}
+.multi-wrap{position:relative}.multi-trigger{width:100%;height:36px;border:1px solid #dce3ed;border-radius:6px;background:#fff;padding:0 10px;text-align:left;color:#475467;display:flex;align-items:center;justify-content:space-between}
+.multi-menu{display:none;position:absolute;top:40px;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);z-index:15;padding:8px;max-height:220px;overflow:auto}
+.multi-wrap.open .multi-menu{display:block}.multi-option{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:5px;cursor:pointer}.multi-option:hover{background:#f5f7fb}
+
+/* Dashboard styles scoped to the dashboard page */
+
+
+
+
+
+#dashboardPage .app{display:flex;min-height:100vh}
+#dashboardPage .side{width:224px;background:#fff;border-right:1px solid var(--line);padding:22px 14px;flex-shrink:0}
+#dashboardPage .brand{font-size:17px;font-weight:750;padding:4px 10px 26px}
+#dashboardPage .brand i{display:inline-grid;place-items:center;background:linear-gradient(135deg,#6da0ff,#356df3);color:#fff;width:30px;height:30px;border-radius:9px;font-style:normal;margin-right:8px}
+#dashboardPage .group{font-size:12px;color:#9aa4b2;padding:8px 12px}
+#dashboardPage .nav{padding:11px 12px;margin:4px 0;border-radius:8px;color:#596579}
+#dashboardPage .nav.active{background:var(--blue2);color:var(--blue);font-weight:650}
+#dashboardPage .main{flex:1;min-width:0}
+#dashboardPage .top{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+#dashboardPage .content{max-width:1850px;margin:auto;padding:22px 26px 45px}
+#dashboardPage .head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+#dashboardPage .head h1{margin:0 0 4px;font-size:22px}
+#dashboardPage .muted{color:var(--muted);font-size:12px}
+#dashboardPage .panel{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:15px;box-shadow:var(--shadow);overflow:hidden}
+#dashboardPage .filters{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:12px;padding:15px}
+#dashboardPage .field label{display:block;font-size:12px;color:#687489;margin-bottom:5px}
+#dashboardPage .field select,#dashboardPage .field input{width:100%;height:35px;border:1px solid #dce3ed;border-radius:6px;padding:0 9px;background:#fff;color:#344054}
+#dashboardPage .filterfoot{display:flex;justify-content:flex-end;gap:8px;padding:0 15px 14px}
+#dashboardPage .btn{border:1px solid #dce3ed;background:#fff;color:#475467;border-radius:7px;padding:7px 12px}
+#dashboardPage .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+#dashboardPage .btn.sm{font-size:12px;padding:5px 9px}
+#dashboardPage .metricgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:15px}
+#dashboardPage .metric{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px;min-height:90px}
+#dashboardPage .metric .name{font-size:12px;color:#8590a1}
+#dashboardPage .metric strong{display:block;font-size:22px;margin:4px 0;color:#26354e}
+#dashboardPage .metric .delta{font-size:11px;color:var(--green)}
+#dashboardPage .metric .delta.down{color:var(--red)}
+#dashboardPage .section-title{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+#dashboardPage .section-title b{font-size:15px}
+#dashboardPage .section-body{padding:15px}
+#dashboardPage .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#dashboardPage .chartbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px}
+#dashboardPage .chartbox h3{margin:0 0 12px;font-size:14px}
+#dashboardPage .chartbox svg{width:100%;height:205px}
+#dashboardPage .legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11px;color:#687489;margin-top:6px}
+#dashboardPage .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+#dashboardPage .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#dashboardPage .toolbar .field{min-width:150px}
+#dashboardPage .scroll{overflow:auto}
+#dashboardPage table{width:100%;border-collapse:collapse;white-space:nowrap}
+#dashboardPage th{background:#fafbfd;color:#7b8798;font-size:12px;text-align:left;padding:11px;border-bottom:1px solid var(--line)}
+#dashboardPage td{font-size:12px;color:#475467;padding:10px 11px;border-bottom:1px solid #eef1f5}
+#dashboardPage tbody tr:hover{background:#fbfcff}
+#dashboardPage .tag{display:inline-block;background:var(--blue2);color:var(--blue);border-radius:20px;padding:3px 8px;font-size:11px}
+#dashboardPage .barrow{display:grid;grid-template-columns:115px 1fr 70px;gap:10px;align-items:center;margin:12px 0;font-size:12px}
+#dashboardPage .bar{height:9px;background:#edf1f7;border-radius:10px;overflow:hidden}
+#dashboardPage .bar i{display:block;height:100%;background:#5b87f5;border-radius:10px}
+#dashboardPage .tabs{display:flex;gap:7px;flex-wrap:wrap}
+#dashboardPage .tab{border:1px solid var(--line);border-radius:7px;background:#fff;color:#657186;padding:7px 12px}
+#dashboardPage .tab.active{background:var(--blue2);color:var(--blue);border-color:#cddcff;font-weight:650}
+#dashboardPage .note{padding:10px 12px;background:#f8faff;border:1px solid #e8eefb;border-radius:7px;color:#647187;font-size:12px}
+#dashboardPage .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#dashboardPage .highlight{background:#edf3ff!important;color:#2459d6;font-weight:700}
+#dashboardPage .pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#eef1f5;font-size:11px;color:#647187}
+#dashboardPage .right{text-align:right}
+#dashboardPage .empty{text-align:center;padding:22px;color:#9aa4b3}
+
+
+@media(max-width:1250px){#dashboardPage .filters{grid-template-columns:repeat(3,1fr)}
+#dashboardPage .metricgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:850px){#dashboardPage .side{width:180px}
+#dashboardPage .twocol,#dashboardPage .split{grid-template-columns:1fr}
+#dashboardPage .content{padding:16px}
+#dashboardPage .filters{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){#dashboardPage .side{display:none}
+#dashboardPage .metricgrid{grid-template-columns:repeat(2,1fr)}
+#dashboardPage .filters{grid-template-columns:1fr}
+#dashboardPage .top{padding:0 14px}}
+
+
+
+#dashboardPage .metric{position:relative;min-height:104px;padding:14px 14px 12px}
+
+
+#dashboardPage .metric strong{font-size:25px;line-height:1.2;margin:8px 0 4px}
+
+
+#dashboardPage .metric .submetric{position:absolute;right:12px;bottom:11px;font-size:11px;color:#8792a3;text-align:right}
+
+
+#dashboardPage .metric .delta{font-size:11px;margin-top:5px}
+
+
+#dashboardPage .pie-layout{display:grid;grid-template-columns:minmax(190px,260px) 1fr;gap:20px;align-items:center}
+
+
+#dashboardPage .pie-svg{width:100%;max-width:260px;height:auto;display:block;margin:auto}
+
+
+#dashboardPage .pie-legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+
+
+#dashboardPage .pie-legend-item{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #f0f2f6;padding:7px 0;font-size:12px}
+
+
+#dashboardPage .pie-legend-item .label{display:flex;align-items:center;gap:7px;color:#536075}
+
+
+#dashboardPage .pie-swatch{width:9px;height:9px;border-radius:3px;display:inline-block;flex-shrink:0}
+
+
+@media(max-width:700px){#dashboardPage .pie-layout{grid-template-columns:1fr}
+#dashboardPage .pie-legend{grid-template-columns:1fr}}
+
+
+#dashboardPage .venn-wrap{display:flex;justify-content:center;align-items:center;gap:26px;flex-wrap:wrap;padding:12px 0 4px}
+
+
+#dashboardPage .venn-graphic{width:min(100%,620px);height:auto;display:block}
+
+
+#dashboardPage .venn-summary{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+
+
+#dashboardPage .venn-stat{border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:130px;background:#fff}
+
+
+#dashboardPage .venn-stat small{display:block;color:var(--muted);font-size:11px}
+#dashboardPage .venn-stat b{font-size:19px}
+
+
+#dashboardPage .supply-ranking-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);gap:14px;align-items:stretch}
+
+
+#dashboardPage .supply-ranking-grid>.panel{height:100%;min-height:480px}
+
+
+#dashboardPage .supply-ranking-grid>.panel:first-child .section-body{height:100%;display:flex;flex-direction:column}
+
+
+#dashboardPage .supply-ranking-grid>.panel:first-child .venn-wrap{flex:1;display:flex;align-items:center;justify-content:center}
+
+
+#dashboardPage .supply-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+
+
+#dashboardPage .supply-stat{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:11px}
+
+
+#dashboardPage .supply-stat small{display:block;color:var(--muted);font-size:11px}
+
+
+#dashboardPage .supply-stat b{display:block;font-size:20px;margin-top:3px;color:#26354e}
+
+
+#dashboardPage .wish-top-panel{height:100%;min-height:480px}
+
+
+#dashboardPage .wish-top-panel .section-body{padding:8px 12px}
+
+
+#dashboardPage .wish-top-panel table{width:100%;white-space:normal}
+
+
+#dashboardPage .wish-top-panel th,#dashboardPage .wish-top-panel td{padding:12px 8px;font-size:12px}
+
+
+#dashboardPage .wish-top-panel td:nth-child(2){overflow-wrap:anywhere;max-width:180px}
+
+
+#dashboardPage .supply-ranking-grid>.panel{margin-bottom:15px;min-width:0}
+
+
+#dashboardPage .wish-top-panel{position:relative}
+
+
+#dashboardPage .wish-top-panel table{width:100%;white-space:normal}
+
+
+#dashboardPage .wish-top-panel th,#dashboardPage .wish-top-panel td{padding:10px 8px;font-size:12px}
+
+
+#dashboardPage .wish-top-panel td:nth-child(2){overflow-wrap:anywhere;max-width:180px}
+
+
+@media(max-width:1100px){#dashboardPage .supply-ranking-grid{grid-template-columns:1fr}}
+
+
+
+
+/* Compact resource matching selectors */
+
+
+#dashboardPage #appMatch .field select[multiple],#dashboardPage #wishMatch .field select[multiple]{
+ height:36px;min-height:36px;max-height:36px;overflow:hidden;padding:0 28px 0 10px;
+ appearance:none;-webkit-appearance:none;background:#fff;
+ background-image:linear-gradient(45deg,transparent 50%,#7d899b 50%),linear-gradient(135deg,#7d899b 50%,transparent 50%);
+ background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px;
+ background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer;
+}
+
+
+#dashboardPage #appMatch .field select[multiple] option,#dashboardPage #wishMatch .field select[multiple] option{padding:5px}
+
+
+#dashboardPage .mmp-options{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+
+
+#dashboardPage .mmp-options label{display:inline-flex;align-items:center;gap:5px;font-size:13px;line-height:20px;white-space:nowrap}
+
+
+#dashboardPage .mmp-options input[type=checkbox]{width:14px;height:14px;margin:0;accent-color:var(--blue)}
+
+
+
+/* Resource matching: compact checkbox dropdowns */
+
+
+#dashboardPage #matchingPage .multi-wrap{position:relative;width:100%;min-width:0}
+
+
+#dashboardPage #matchingPage .multi-trigger{height:34px;min-height:34px;padding:0 9px;font-size:13px;border-color:#dce3ed;border-radius:6px;white-space:nowrap;overflow:hidden}
+
+
+#dashboardPage #matchingPage .multi-trigger span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:calc(100% - 20px)}
+
+
+#dashboardPage #matchingPage .multi-menu{top:38px;left:0;right:0;width:100%;max-height:160px;min-width:160px;overflow-y:auto;padding:5px;border-radius:7px;box-shadow:0 8px 24px rgba(30,48,80,.14)}
+
+
+#dashboardPage #matchingPage .multi-option{min-height:29px;padding:4px 6px;gap:7px;font-size:12px;line-height:18px;border-radius:5px}
+
+
+#dashboardPage #matchingPage .multi-option input{width:13px;height:13px;margin:0;accent-color:var(--blue);flex:0 0 auto}
+
+
+#dashboardPage #matchingPage .multi-option span{overflow:hidden;text-overflow:ellipsis}
+
+
+#dashboardPage #matchingPage .multi-wrap.open{z-index:25}
+
+
+#dashboardPage #matchingPage .multi-menu{z-index:40}
+
+
+#dashboardPage #matchingPage .filters{align-items:start}
+
+
+
+[hidden]{display:none!important}
+
+/* Fix MMP checkbox sizing in channel drawer */
+.mmp-options{display:flex!important;align-items:center;gap:8px 18px;flex-wrap:wrap;min-height:30px}
+.field .mmp-options label{display:inline-flex!important;align-items:center;gap:6px;margin:0;width:auto;font-size:13px;line-height:20px;white-space:nowrap}
+.field .mmp-options input[type="checkbox"]{display:inline-block!important;appearance:auto;width:14px!important;height:14px!important;min-width:14px;margin:0;accent-color:var(--blue);flex:0 0 14px}
+/* Compact custom multi-selects for App Match and Wish Match */
+#appMatch .field .multi-trigger,#wishMatch .field .multi-trigger{height:34px!important;min-height:34px;padding:0 9px;font-size:13px}
+#appMatch .field .multi-menu,#wishMatch .field .multi-menu{top:38px;max-height:150px;padding:4px;min-width:150px;overflow-y:auto}
+#appMatch .field .multi-option,#wishMatch .field .multi-option{display:flex!important;align-items:center;gap:7px;min-height:27px;padding:4px 6px;margin:0;font-size:12px;line-height:18px;white-space:nowrap}
+#appMatch .field .multi-option input[type="checkbox"],#wishMatch .field .multi-option input[type="checkbox"]{display:inline-block!important;appearance:auto;width:13px!important;height:13px!important;min-width:13px;margin:0;accent-color:var(--blue);flex:0 0 13px}
+#appMatch .field .multi-option span,#wishMatch .field .multi-option span{overflow:hidden;text-overflow:ellipsis}
+
+[hidden]{display:none!important}
+</style></head>
+<body>
+<div class="app"><aside class="sidebar">
+ <div class="brand"><i>◈</i>渠道管理系统</div><div class="group">一级菜单 · 渠道管理</div>
+ <div class="nav active" data-page="channels" onclick="goPage('channels')"><span class="ico">▤</span>渠道管理</div>
+ <div class="nav" data-page="matching" onclick="goPage('matching')"><span class="ico">⇄</span>渠道资源匹配</div>
+ <div class="nav" data-page="dashboard" onclick="goPage('dashboard')"><span class="ico">▥</span>渠道看板</div>
+</aside><main class="main"><header class="topbar"><div class="crumb">渠道管理　/　<b id="crumb">渠道管理</b></div><div class="user">简体中文　⌄</div></header><div class="content">
+
+<section id="channelsPage">
+ <div class="head"><div><h1>渠道管理</h1><div class="muted">渠道基础信息及商务合作信息</div></div><button class="btn primary" onclick="openChannel()">＋ 新增渠道</button></div>
+ <div class="panel"><div class="filters">
+  <div class="field"><label>渠道名称 / ID</label><input id="fName" placeholder="输入渠道名称或 ID"></div><div class="field"><label>合作状态</label><select id="fStatus"><option value="">全部状态</option><option>合作中</option><option>已暂停</option></select></div>
+  <div class="field"><label>渠道类型</label><select id="fType"><option value="">全部类型</option><option>XDJ</option><option>DDJ</option><option>EMU</option><option>激励流量</option><option>ZJ</option><option>程序化流量</option></select></div>
+  <div class="field"><label>MMP</label><select id="fMmp"><option value="">全部 MMP</option><option>Appsflyer</option><option>Adjust</option><option>Singular</option><option>Others</option></select></div>
+  <div class="field"><label>收益等级</label><select id="fProfit"><option value="">全部</option><option>高</option><option>中</option><option>低</option></select></div><div class="field"><label>被拒风险</label><select id="fRisk"><option value="">全部</option><option>高</option><option>中</option><option>低</option></select></div>
+ </div><div class="filterfoot"><button class="btn" onclick="resetFilters()">重置</button><button class="btn primary" onclick="renderChannels()">查询</button></div></div>
+ <div class="panel"><div class="tablehead"><b>渠道列表 <span class="tag" id="channelCount">6 条</span></b><button class="btn sm" onclick="toast('导出功能为原型演示')">导出</button></div><div class="tablewrap"><table><thead><tr><th>渠道名称 / ID</th><th>渠道类型</th><th>地区 & 单价</th><th>MMP</th><th>收益等级</th><th>被拒风险</th><th>PB 地址</th><th>负责人</th><th>接入时间</th><th>操作</th></tr></thead><tbody id="channelRows"></tbody></table></div><div class="pagination"><span>显示 <b id="shown">6</b> 条记录</span><span>‹　1　2　›</span></div></div>
+</section>
+
+<section id="matchingPage" hidden>
+ <div class="head"><div><h1>渠道资源匹配</h1><div class="muted">Wish 文件管理及 App / Wish 资源匹配</div></div></div>
+ <div class="subnav"><button class="tab active" data-tab="wishManage" onclick="goMatchTab('wishManage')">Wish 管理</button><button class="tab" data-tab="appMatch" onclick="goMatchTab('appMatch')">App 匹配</button><button class="tab" data-tab="wishMatch" onclick="goMatchTab('wishMatch')">Wish 匹配</button></div>
+ <section id="wishManage">
+  <div class="head"><div><h2>Wish 管理</h2><div class="muted">一个 Wish / Block List 文件对应一条导入记录</div></div><div><button class="btn" onclick="document.getElementById('batchFiles').click()">批量导入</button> <button class="btn primary" onclick="document.getElementById('singleFile').click()">＋ 导入</button><input hidden id="singleFile" type="file" accept=".csv,.xls,.xlsx" onchange="importFiles(this,false)"><input hidden id="batchFiles" type="file" multiple accept=".csv,.xls,.xlsx" onchange="importFiles(this,true)"></div></div>
+  <div class="panel"><div class="filters" style="grid-template-columns:repeat(3,minmax(160px,1fr))"><div class="field"><label>时间</label><select id="wishTime"><option value="">全部时间</option><option>今天</option><option>近7天</option><option>近30天</option></select></div><div class="field"><label>渠道名称</label><input id="wishChannelFilter" list="channelOptions" placeholder="搜索渠道名称"></div></div><div class="filterfoot"><button class="btn" onclick="resetWishFilters()">重置</button><button class="btn primary" onclick="renderWishFiles()">查询</button></div></div>
+  <div class="panel"><div class="tablehead"><b>导入记录</b><span class="muted">支持 Wish List / Block List</span></div><div class="tablewrap"><table><thead><tr><th>渠道名</th><th>渠道类型</th><th>List 类型</th><th>Wish List（文件名）</th><th>数据条数</th><th>导入人</th><th>导入时间</th><th>导入状态</th><th>操作</th></tr></thead><tbody id="wishFileRows"></tbody></table></div></div>
+ </section>
+ <section id="appMatch" hidden>
+  <div class="head"><div><h2>App 匹配</h2><div class="muted">以 App ID 为查询主体，查找包含该 App 的 Wish 渠道及对应系统投放数据</div></div></div>
+  <div class="panel"><div class="filters">
+   <div class="field"><label>App（多个 App ID 用逗号分隔）</label><input id="amApps" placeholder="com.app.one, com.app.two"></div>
+   <div class="field"><label>渠道类型（可多选）</label><div class="multi-wrap" id="wrap-amTypes"><button type="button" class="multi-trigger" onclick="toggleMulti('amTypes')"><span id="text-amTypes">请选择</span><span>⌄</span></button><div class="multi-menu"><label class="multi-option"><input type="checkbox" value="XDJ" onchange="syncMulti('amTypes')"><span>XDJ</span></label><label class="multi-option"><input type="checkbox" value="DDJ" onchange="syncMulti('amTypes')"><span>DDJ</span></label><label class="multi-option"><input type="checkbox" value="EMU" onchange="syncMulti('amTypes')"><span>EMU</span></label><label class="multi-option"><input type="checkbox" value="激励流量" onchange="syncMulti('amTypes')"><span>激励流量</span></label><label class="multi-option"><input type="checkbox" value="ZJ" onchange="syncMulti('amTypes')"><span>ZJ</span></label><label class="multi-option"><input type="checkbox" value="程序化流量" onchange="syncMulti('amTypes')"><span>程序化流量</span></label></div></div></div>
+   <div class="field"><label>国家（可多选）</label><div class="multi-wrap" id="wrap-amCountries"><button type="button" class="multi-trigger" onclick="toggleMulti('amCountries')"><span id="text-amCountries">请选择</span><span>⌄</span></button><div class="multi-menu"><label class="multi-option"><input type="checkbox" value="US" onchange="syncMulti('amCountries')"><span>US</span></label><label class="multi-option"><input type="checkbox" value="GB" onchange="syncMulti('amCountries')"><span>GB</span></label><label class="multi-option"><input type="checkbox" value="DE" onchange="syncMulti('amCountries')"><span>DE</span></label><label class="multi-option"><input type="checkbox" value="JP" onchange="syncMulti('amCountries')"><span>JP</span></label><label class="multi-option"><input type="checkbox" value="KR" onchange="syncMulti('amCountries')"><span>KR</span></label><label class="multi-option"><input type="checkbox" value="BR" onchange="syncMulti('amCountries')"><span>BR</span></label></div></div></div>
+   <div class="field"><label>时间范围</label><select id="amDays"><option>近3天</option><option>近7天</option><option>近10天</option><option>近15天</option><option>近30天</option></select></div>
+   <div class="field"><label>匹配状态（可多选）</label><div class="multi-wrap" id="wrap-amStatus"><button type="button" class="multi-trigger" onclick="toggleMulti('amStatus')"><span id="text-amStatus">请选择</span><span>⌄</span></button><div class="multi-menu"><label class="multi-option"><input type="checkbox" value="Wish" onchange="syncMulti('amStatus')"><span>Wish</span></label><label class="multi-option"><input type="checkbox" value="Block" onchange="syncMulti('amStatus')"><span>Block</span></label><label class="multi-option"><input type="checkbox" value="未知" onchange="syncMulti('amStatus')"><span>未知</span></label><label class="multi-option"><input type="checkbox" value="All" onchange="syncMulti('amStatus')"><span>All</span></label></div></div></div>
+  </div><div class="filterfoot"><button class="btn" onclick="resetAppMatch()">重置</button><button class="btn primary" onclick="renderAppMatch()">查询</button></div></div>
+  <div class="panel"><div class="tablehead"><b>查询结果 <span class="muted" id="amCount">示例数据</span></b><button class="btn sm" onclick="exportTable('appMatchRows','App匹配结果.csv')">导出</button></div><div class="tablewrap"><table><thead><tr><th>渠道名称</th><th>渠道类型</th><th>匹配状态</th><th>国家</th><th>Payout</th><th>Clicks</th><th>Install</th><th>CR (%)</th><th>Event</th><th>ER (%)</th><th>Reject</th><th>Reject Rate (%)</th><th>Cost</th><th>Revenue</th><th>ROI (%)</th></tr></thead><tbody id="appMatchRows"></tbody></table></div></div>
+ </section>
+ <section id="wishMatch" hidden>
+  <div class="head">
+    <div><h2>Wish 匹配</h2><div class="muted">匹配导入 Wish List 与系统当前在投 App，查看全部资源关系</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="filters">
+      <div class="field"><label>渠道名称（多选）</label>
+        <div class="multi-wrap" id="wrap-wmChannels">
+          <button type="button" class="multi-trigger" onclick="toggleMulti('wmChannels')"><span id="text-wmChannels">请选择</span><span>⌄</span></button>
+          <div class="multi-menu">
+            <label class="multi-option"><input type="checkbox" value="优量互动" onchange="syncMulti('wmChannels')"><span>优量互动</span></label>
+            <label class="multi-option"><input type="checkbox" value="星河科技" onchange="syncMulti('wmChannels')"><span>星河科技</span></label>
+            <label class="multi-option"><input type="checkbox" value="AdNova Network" onchange="syncMulti('wmChannels')"><span>AdNova Network</span></label>
+            <label class="multi-option"><input type="checkbox" value="蓝鲸传媒" onchange="syncMulti('wmChannels')"><span>蓝鲸传媒</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field"><label>国家（多选）</label>
+        <div class="multi-wrap" id="wrap-wmCountries">
+          <button type="button" class="multi-trigger" onclick="toggleMulti('wmCountries')"><span id="text-wmCountries">请选择</span><span>⌄</span></button>
+          <div class="multi-menu">
+            <label class="multi-option"><input type="checkbox" value="US" onchange="syncMulti('wmCountries')"><span>US</span></label>
+            <label class="multi-option"><input type="checkbox" value="GB" onchange="syncMulti('wmCountries')"><span>GB</span></label>
+            <label class="multi-option"><input type="checkbox" value="DE" onchange="syncMulti('wmCountries')"><span>DE</span></label>
+            <label class="multi-option"><input type="checkbox" value="JP" onchange="syncMulti('wmCountries')"><span>JP</span></label>
+            <label class="multi-option"><input type="checkbox" value="KR" onchange="syncMulti('wmCountries')"><span>KR</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field"><label>匹配状态（多选）</label>
+        <div class="multi-wrap" id="wrap-wmStatuses">
+          <button type="button" class="multi-trigger" onclick="toggleMulti('wmStatuses')"><span id="text-wmStatuses">请选择</span><span>⌄</span></button>
+          <div class="multi-menu">
+            <label class="multi-option"><input type="checkbox" value="Wish" onchange="syncMulti('wmStatuses')"><span>Wish</span></label>
+            <label class="multi-option"><input type="checkbox" value="Block" onchange="syncMulti('wmStatuses')"><span>Block</span></label>
+            <label class="multi-option"><input type="checkbox" value="未知" onchange="syncMulti('wmStatuses')"><span>未知</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field"><label>关系类型（多选）</label>
+        <div class="multi-wrap" id="wrap-wmRelations">
+          <button type="button" class="multi-trigger" onclick="toggleMulti('wmRelations')"><span id="text-wmRelations">请选择</span><span>⌄</span></button>
+          <div class="multi-menu">
+            <label class="multi-option"><input type="checkbox" value="已使用 Wish 渠道" onchange="syncMulti('wmRelations')"><span>已使用 Wish 渠道</span></label>
+            <label class="multi-option"><input type="checkbox" value="未使用其他 Wish 渠道" onchange="syncMulti('wmRelations')"><span>未使用其他 Wish 渠道</span></label>
+            <label class="multi-option"><input type="checkbox" value="在投命中 Block" onchange="syncMulti('wmRelations')"><span>在投命中 Block</span></label>
+            <label class="multi-option"><input type="checkbox" value="在投渠道未知" onchange="syncMulti('wmRelations')"><span>在投渠道未知</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field"><label>App（多选）</label>
+        <div class="multi-wrap" id="wrap-wmApps">
+          <button type="button" class="multi-trigger" onclick="toggleMulti('wmApps')"><span id="text-wmApps">请选择</span><span>⌄</span></button>
+          <div class="multi-menu">
+            <label class="multi-option"><input type="checkbox" value="com.game.alpha" onchange="syncMulti('wmApps')"><span>com.game.alpha</span></label>
+            <label class="multi-option"><input type="checkbox" value="com.shop.beta" onchange="syncMulti('wmApps')"><span>com.shop.beta</span></label>
+            <label class="multi-option"><input type="checkbox" value="com.video.gamma" onchange="syncMulti('wmApps')"><span>com.video.gamma</span></label>
+            <label class="multi-option"><input type="checkbox" value="com.finance.delta" onchange="syncMulti('wmApps')"><span>com.finance.delta</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field"><label>在投状态（多选）</label>
+        <div class="multi-wrap" id="wrap-wmLive">
+          <button type="button" class="multi-trigger" onclick="toggleMulti('wmLive')"><span id="text-wmLive">请选择</span><span>⌄</span></button>
+          <div class="multi-menu">
+            <label class="multi-option"><input type="checkbox" value="投放中" onchange="syncMulti('wmLive')"><span>投放中</span></label>
+            <label class="multi-option"><input type="checkbox" value="已暂停" onchange="syncMulti('wmLive')"><span>已暂停</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="filterfoot">
+      <button class="btn" onclick="resetWishMatch()">重置</button>
+      <button class="btn primary" onclick="renderWishMatch()">查询</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="tablehead">
+      <b>查询结果 <span class="muted" id="wmCount">示例数据</span></b>
+      <button class="btn sm" onclick="exportTable('wishMatchRows','Wish匹配结果.csv')">导出</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>渠道名称</th><th>渠道类型</th><th>国家</th><th>Fraud</th><th>CR</th><th>单价</th>
+          <th>匹配状态</th><th>关系类型</th><th>App ID</th><th>在投状态</th><th>Offer ID</th>
+          <th>在投渠道名称</th><th>在投渠道类型</th><th>Offer Manage</th><th>部门</th>
+        </tr></thead>
+        <tbody id="wishMatchRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</section>
+
+<section id="dashboardPage" hidden>
+
+<div class="head"><div><h1>渠道经营分析看板</h1><div class="muted">资源规模、业务收益、资源质量及变化趋势的综合数据视图</div></div><span class="pill">演示数据</span></div>
+
+<div class="panel"><div class="section-title"><b>全局筛选</b><span class="muted">筛选条件作用于下方全部模块</span></div><div class="filters">
+<div class="field"><label>时间范围</label><select id="period" onchange="dash_refresh()"><option value="7">近7天</option><option value="30">近30天</option><option value="60">近60天</option><option value="90">近90天</option></select></div>
+<div class="field"><label>渠道名称（模糊搜索）</label><input id="channel" list="channels" placeholder="全部渠道" onchange="dash_refresh()"><datalist id="channels"><option>优量互动</option><option>星河科技</option><option>AdNova Network</option><option>蓝鲸传媒</option><option>橙子出海</option></datalist></div>
+<div class="field"><label>渠道类型</label><select id="type" onchange="dash_refresh()"><option value="">全部类型</option><option>XDJ</option><option>DDJ</option><option>EMU</option><option>激励流量</option><option>ZJ</option><option>程序化流量</option></select></div>
+<div class="field"><label>App</label><select id="app" onchange="dash_refresh()"><option value="">全部 App</option><option>com.game.alpha</option><option>com.shop.beta</option><option>com.video.gamma</option><option>com.finance.delta</option></select></div>
+<div class="field"><label>OS（Offer 配置）</label><select id="os" onchange="dash_refresh()"><option value="">全部 OS</option><option>iOS</option><option>Android</option></select></div>
+<div class="field"><label>PB OS（实际转化设备）</label><select id="pbos" onchange="dash_refresh()"><option value="">全部 PB OS</option><option>iOS</option><option>Android</option></select></div>
+</div><div class="filterfoot"><button class="btn" onclick="dash_resetFilters()">重置</button><button class="btn primary" onclick="refresh()">查询</button></div></div>
+
+<div class="section-title" style="padding-left:2px;border:0"><b>01　整体经营概览</b><span class="muted">资源规模 · 业务规模 · 收益效率 · 环比变化</span></div>
+<div class="metricgrid" id="metrics"></div>
+
+<div class="section-title" style="padding-left:2px;border:0"><b>02　业务趋势</b><span class="muted">固定展示近7天趋势；受全局渠道、App、OS、PB OS 筛选影响</span></div>
+<div class="twocol">
+<div class="chartbox"><h3>投放与转化趋势</h3><svg id="chartA" viewBox="0 0 560 210"></svg><div class="legend"><span><i class="dot" style="background:#356df3"></i>Install</span><span><i class="dot" style="background:#15966a"></i>Event</span><span><i class="dot" style="background:#e99a35"></i>Reject</span></div></div>
+<div class="chartbox"><h3>成本与收益趋势</h3><svg id="chartB" viewBox="0 0 560 210"></svg><div class="legend"><span><i class="dot" style="background:#356df3"></i>Payout ($)</span><span><i class="dot" style="background:#15966a"></i>Revenue ($)</span><span><i class="dot" style="background:#e99a35"></i>ROI (%)</span></div></div>
+</div>
+
+<div class="section-title" style="padding:22px 2px 12px;border:0"><b>03　渠道贡献分析</b><span class="muted">按指标及维度查看各渠道的业务贡献，不自动生成评价结论</span></div>
+<div class="panel"><div class="section-body"><div class="toolbar">
+<div class="field"><label>贡献指标</label><select id="conMetric" onchange="dash_renderContribution()"><option>Revenue</option><option>ROI</option><option>Install</option><option>Event</option><option>Payout</option><option>Click</option></select></div>
+<div class="field"><label>统计维度</label><select id="conDim" onchange="dash_renderContribution()"><option>渠道</option><option>国家</option><option>渠道类型</option><option>OS</option><option>PB OS</option></select></div>
+</div><div class="pie-layout" style="margin-top:14px"><div id="conPie"></div><div id="conLegend" class="pie-legend"></div></div></div></div>
+
+<div class="section-title" style="padding:10px 2px 12px;border:0"><b>04　资源供需与覆盖分析</b><span class="muted">左侧资源供需交叉图 · 右侧 Wish App Top10</span></div>
+<div class="supply-ranking-grid">
+ <div class="panel"><div class="section-body">
+  <div class="toolbar"><div class="field"><label>分析维度</label><select id="supplyDim" onchange="dash_renderSupply()"><option>App</option><option>国家</option><option>渠道类型</option><option>OS</option><option>PB OS</option></select></div><span class="note">左圆：渠道资源；右圆：预算需求；重叠：匹配数量。覆盖率以预算需求为分母。</span></div>
+  <div class="venn-wrap" id="supplyVenn" style="margin-top:14px"></div>
+  <div class="supply-stats" id="supplyStats"></div>
+ </div></div>
+ <div class="panel wish-top-panel"><div class="section-title" style="padding:14px 15px"><b>Wish App Top10</b><span class="muted">按覆盖渠道数排序</span></div><div class="section-body" style="padding-top:8px">
+  <div class="scroll"><table><thead><tr><th>排名</th><th>App ID</th><th>Wish 覆盖渠道数</th></tr></thead><tbody id="wishAppRows"></tbody></table></div>
+ </div></div>
+</div>
+
+<div class="section-title" style="padding:10px 2px 12px;border:0"><b>05　渠道排行榜</b><span class="muted">按所选维度及指标差值查看排名</span></div>
+<div class="panel"><div class="section-body">
+<div class="toolbar">
+<div class="field"><label>排行维度</label><select id="rankDimension" onchange="dash_renderQuality()"><option>渠道</option><option>国家</option><option>渠道类型</option><option>OS</option><option>PB OS</option></select></div>
+<div class="field"><label>差值指标</label><select id="deltaMetric" onchange="dash_renderQuality()"><option value="Install">Install</option><option value="Event">Event</option><option value="Revenue">Revenue</option></select></div>
+<span class="note">差值 = 全局筛选时间范围内当前指标值 − 上一段等长周期指标值；按差值从高到低排序，仅展示 Top10。</span>
+</div>
+<div class="scroll" style="margin-top:12px"><table><thead><tr><th>排名</th><th>排行对象</th><th>Click</th><th>Install</th><th>CR (%)</th><th>Event</th><th>ER (%)</th><th>Payout ($)</th><th>Revenue ($)</th><th>ROI (%)</th><th>Reject</th><th>Reject Rate (%)</th><th id="deltaColHead">Install 差值</th></tr></thead><tbody id="qualityRows"></tbody></table></div>
+</div></div>
+<div class="muted" style="padding:4px 2px">说明：本原型使用模拟数据展示页面结构及交互。实际统计需接入渠道、Wish List、预算 App、Offer 配置及投放/回传数据源；各指标的时区、去重及分母口径需在技术对接时统一。</div>
+
+</section>
+</div></main></div>
+
+<datalist id="channelOptions"><option>优量互动</option><option>星河科技</option><option>AdNova Network</option><option>蓝鲸传媒</option><option>橙子出海</option></datalist>
+<div class="drawer-overlay" id="channelDrawer"><div class="drawer"><div class="drawer-head"><b id="drawerTitle">新增渠道</b><button class="close" onclick="closeChannelDrawer()">×</button></div><div class="drawer-body" id="drawerBody"></div><div class="drawer-foot" id="drawerFoot"><button class="btn" onclick="closeChannelDrawer()">取消</button><button class="btn primary" onclick="saveChannelDrawer()">保存</button></div></div></div>
+<div class="modal" id="modal"><div class="modalcard"><div class="modalhead"><b id="modalTitle">详情</b><button class="close" onclick="closeModal()">×</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot" id="modalFoot"><button class="btn" onclick="closeModal()">关闭</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const channels=[
+{id:'CH-0001',name:'优量互动',type:'激励流量',mmp:'Appsflyer, Adjust',profit:'高',risk:'低',owner:'林一凡',date:'2026-10-12',status:'合作中',prices:3,pb:['https://pb.example.com/install','https://pb.example.com/event','https://pb.example.com/reject'],adjust:true,rate:15,full:true,entity:'ABC Media Pte. Ltd.'},
+{id:'CH-0002',name:'星河科技',type:'XDJ',mmp:'Adjust',profit:'中',risk:'中',owner:'王小明',date:'2026-09-28',status:'合作中',prices:3,pb:['https://x.com/i','https://x.com/e','https://x.com/r'],adjust:false,rate:'',full:false,entity:'Example Ltd.'},
+{id:'CH-0003',name:'AdNova Network',type:'程序化流量',mmp:'Singular, Others',profit:'高',risk:'高',owner:'陈佳',date:'2026-09-16',status:'已暂停',prices:3,pb:['https://a.com/i','https://a.com/e','https://a.com/r'],adjust:true,rate:12,full:false,entity:'Nova Global'},
+{id:'CH-0004',name:'蓝鲸传媒',type:'DDJ',mmp:'Appsflyer',profit:'低',risk:'低',owner:'Sarah',date:'2026-08-21',status:'合作中',prices:2,pb:['','',''],adjust:false,rate:'',full:false,entity:'Blue Media Ltd.'},
+{id:'CH-0005',name:'橙子出海',type:'EMU',mmp:'Adjust, Singular',profit:'中',risk:'中',owner:'王小明',date:'2026-07-09',status:'合作中',prices:3,pb:['','',''],adjust:true,rate:10,full:true,entity:'Orange Ltd.'},
+{id:'CH-0006',name:'Peak Performance',type:'ZJ',mmp:'Others',profit:'高',risk:'低',owner:'林一凡',date:'2026-06-18',status:'合作中',prices:3,pb:['','',''],adjust:false,rate:'',full:true,entity:'Peak Inc.'}
+];
+const appData=[
+['优量互动','激励流量','Wish','US','$1,250','18,420','1,204','6.54%','4,420','3.67%','32','2.59%','$980','$1,640','67.3%'],
+['星河科技','XDJ','Wish','JP','$860','12,300','865','7.03%','2,190','2.53%','18','2.08%','$710','$1,120','57.7%'],
+['AdNova Network','程序化流量','Block','US','$620','9,800','530','5.41%','1,420','2.68%','45','8.49%','$590','$730','23.7%'],
+['蓝鲸传媒','DDJ','未知','DE','$340','5,100','260','5.10%','720','2.77%','8','3.08%','$280','$410','46.4%'],
+['橙子出海','EMU','Wish','BR','$410','6,200','380','6.13%','1,020','2.68%','12','3.16%','$320','$550','71.9%']
+];
+const wishData=[
+['优量互动','激励流量','US','低','6.54%','$1.20','Wish','com.game.alpha','投放中','OF-1001','Direct DSP','XDJ','Offer Alpha','增长业务中心'],
+['星河科技','XDJ','JP','中','7.03%','$0.95','未知','com.shop.beta','投放中','OF-1002','星河科技','XDJ','Offer Beta','海外商务部'],
+['AdNova Network','程序化流量','US','高','5.41%','$1.10','Block','com.video.gamma','已暂停','OF-1003','AdNova Network','程序化流量','Offer Gamma','渠道运营部'],
+['蓝鲸传媒','DDJ','DE','低','5.10%','$0.85','Wish','com.game.alpha','投放中','OF-1004','蓝鲸传媒','DDJ','Offer Delta','效果营销部'],
+['橙子出海','EMU','BR','中','6.13%','$1.05','未知','com.shop.beta','投放中','OF-1005','Direct DSP','XDJ','Offer Omega','增长业务中心'],
+['优量互动','激励流量','US','低','6.54%','$1.20','Wish','com.video.gamma','投放中','OF-1006','优量互动','激励流量','Offer Zeta','增长业务中心'],
+['星河科技','XDJ','JP','高','4.80%','$0.90','Block','com.game.alpha','投放中','OF-1007','星河科技','XDJ','Offer Eta','海外商务部'],
+['蓝鲸传媒','DDJ','GB','未知','5.70%','$0.88','未知','com.finance.delta','投放中','OF-1008','蓝鲸传媒','DDJ','Offer Theta','效果营销部']
+];
+let wishFiles=[
+{channel:'优量互动',type:'激励流量',listType:'Wish List',file:'wish_list_us_2026-12.csv',rows:128,time:'2026-12-22 10:32',by:'林一凡',status:'导入成功'},
+{channel:'星河科技',type:'XDJ',listType:'Block List',file:'wish_block_jp.xlsx',rows:56,time:'2026-12-21 16:08',by:'王小明',status:'导入成功'}
+];
+let editing=-1, fileBlobs={};
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function goPage(p){['channelsPage','matchingPage','dashboardPage'].forEach(id=>$(id).hidden=id!==p+'Page');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===p));$('crumb').textContent=p==='channels'?'渠道管理':p==='matching'?'渠道资源匹配':'渠道看板';if(p==='matching')goMatchTab('wishManage');if(p==='dashboard')dash_refresh()}
+function goMatchTab(t){['wishManage','appMatch','wishMatch'].forEach(id=>$(id).hidden=id!==t);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))}
+function badge(v){let c=['高','Wish','导入成功','投放中'].includes(v)?'green':['中','Block','待解析'].includes(v)?'orange':['高风险','失败'].includes(v)?'red':'gray';return `<span class="tag ${c}">${esc(v)}</span>`}
+function renderChannels(){let n=$('fName').value.toLowerCase(),s=$('fStatus').value,t=$('fType').value,m=$('fMmp').value,p=$('fProfit').value,r=$('fRisk').value;let list=channels.filter(c=>(!n||c.name.toLowerCase().includes(n)||c.id.toLowerCase().includes(n))&&(!s||c.status===s)&&(!t||c.type===t)&&(!m||c.mmp.includes(m))&&(!p||c.profit===p)&&(!r||c.risk===r));$('channelRows').innerHTML=list.map(c=>{let i=channels.indexOf(c);return `<tr><td><b>${esc(c.name)}</b><div class="muted">${c.id}</div></td><td>${badge(c.type)}</td><td><button class="countlink" onclick="modal('地区 & 单价 · ${esc(c.name)}','<div class=\\'empty\\'>此初版沿用原渠道模块入口，地区单价编辑组件待下一轮细化。</div>')">${c.prices}</button></td><td>${esc(c.mmp)}</td><td>${badge(c.profit)}</td><td>${badge(c.risk)}</td><td><button class="btn sm" onclick="showPB(${i})">查看</button></td><td>${esc(c.owner)}</td><td>${c.date}</td><td><div class="actions"><button class="btn ghost" onclick="toast('操作记录（演示）')">操作记录</button><button class="btn ghost" onclick="toast('申请记录（演示）')">申请记录</button><button class="btn ghost" onclick="openChannel(${i},true)">详情</button><button class="btn ghost" onclick="openChannel(${i},false)">编辑</button><button class="btn ghost" onclick="toast('渠道数据（演示）')">数据</button><button class="btn ghost" onclick="dept(${i})">部门分配</button></div></td></tr>`}).join('');$('channelCount').textContent=list.length+' 条';$('shown').textContent=list.length}
+function resetFilters(){['fName','fStatus','fType','fMmp','fProfit','fRisk'].forEach(id=>$(id).value='');renderChannels()}
+function showPB(i){let p=channels[i].pb;modal('PB 地址 · '+channels[i].name,`<p><b>Install：</b>${esc(p[0]||'未配置')}</p><p><b>Event：</b>${esc(p[1]||'未配置')}</p><p><b>Reject：</b>${esc(p[2]||'未配置')}</p>`)}
+function dept(i){modal('部门分配 · '+channels[i].name,`<label><input type="checkbox"> 增长业务中心</label><p style="padding-left:22px"><label><input type="checkbox"> 海外商务部</label>　<label><input type="checkbox"> 渠道运营部</label></p><label><input type="checkbox"> 产品中心</label><p><button class="btn primary" onclick="closeModal();toast('部门分配已保存（演示）')">保存分配</button></p>`)}
+function modal(title,body,foot){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalFoot').innerHTML=foot||'<button class="btn" onclick="closeModal()">关闭</button>';$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+
+function openChannel(i=-1,read=false){
+ editing=i;let c=i<0?{}:channels[i];$('drawerTitle').textContent=read?'渠道详情':i<0?'新增渠道':'编辑渠道';
+ const field=(label,id,value='',type='text')=>`<div class="field"><label>${label}</label><input id="${id}" type="${type}" value="${esc(value)}"></div>`;
+ const mmp=['Appsflyer','Adjust','Singular','Others'], chosen=(c.mmp||'').split(',').map(x=>x.trim());
+ let basic=`<div class="form-section"><div class="form-section-title">01　基本信息</div><div class="form-section-body"><div class="formgrid">
+ ${field('渠道名称 *','cName',c.name||'')}
+ <div class="field"><label>渠道类型 *</label><select id="cType"><option value="">请选择</option>${['XDJ','DDJ','EMU','激励流量','ZJ','程序化流量'].map(x=>`<option ${c.type===x?'selected':''}>${x}</option>`).join('')}</select></div>
+ ${field('官网地址','cUrl',c.url||'','url')}
+ <div class="field span3"><label>MMP（多选）</label><div class="mmp-options">${mmp.map(x=>`<label><input class="mmpCheck" type="checkbox" value="${x}" ${chosen.includes(x)?'checked':''}> ${x}</label>`).join('')}</div></div>
+ <div class="field"><label>收益等级</label><select id="cProfit"><option value="">请选择</option>${['高','中','低'].map(x=>`<option ${c.profit===x?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="field"><label>被拒风险</label><select id="cRisk"><option value="">请选择</option>${['高','中','低'].map(x=>`<option ${c.risk===x?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="field"><label>合作状态</label><select id="cStatus"><option ${(!c.status||c.status==='合作中')?'selected':''}>合作中</option><option ${c.status==='已暂停'?'selected':''}>已暂停</option></select></div>
+ <div class="field"><label>Adjust</label><div class="switchrow"><label class="switch"><input id="cAdjust" type="checkbox" ${c.adjust?'checked':''} onchange="toggleAdjust()"><span class="slider"></span></label><span id="adjustText">${c.adjust?'开启':'关闭'}</span></div></div>
+ <div class="field"><label>Adjust Rate / %</label><input id="cRate" type="number" min="0" max="100" step="0.01" value="${esc(c.rate??'')}" ${c.adjust?'':'disabled'} placeholder="Adjust 开启时必填"></div>
+ <div class="field"><label>Full Process</label><div class="switchrow"><label class="switch"><input id="cFull" type="checkbox" ${c.full?'checked':''}><span class="slider"></span></label><span>开关</span></div></div>
+ <div class="field span3"><label>备注</label><textarea id="cNote">${esc(c.note||'')}</textarea></div>
+ <div class="field span3"><label>地区 & 单价</label><div class="inline-table"><table><thead><tr><th>国家</th><th>APP</th><th>CPI 单价</th><th>CPA 单价</th><th>CPS 比例</th><th></th></tr></thead><tbody id="priceRows"></tbody></table></div><button class="btn sm" style="margin-top:9px" onclick="addPriceRow()">＋ Add</button> <button class="btn sm" style="margin-top:9px" onclick="$('priceImport').click()">⇧ 批量导入</button><input id="priceImport" type="file" accept=".csv,.xlsx" hidden onchange="toast('已选择地区单价文件（演示）')"></div>
+ <div class="field span3"><label>PB 地址</label><div class="formgrid"><input id="cPB1" placeholder="Install URL" value="${esc(c.pb?.[0]||'')}"><input id="cPB2" placeholder="Event URL" value="${esc(c.pb?.[1]||'')}"><input id="cPB3" placeholder="Reject URL" value="${esc(c.pb?.[2]||'')}"></div></div>
+ </div></div></div>`;
+ let biz=`<div class="form-section"><div class="form-section-title">02　商务合作信息</div><div class="form-section-body"><div class="formgrid">
+ ${field('签约主体 *','cEntity',c.entity||'')}${field('负责人 *','cOwner',c.owner||'')}${field('渠道主体','cPartner',c.partner||'')}
+ <div class="field"><label>付款方式</label><select id="cPay"><option ${c.pay!=='预付'?'selected':''}>后付</option><option ${c.pay==='预付'?'selected':''}>预付</option></select></div>
+ <div class="field"><label>账期</label><select id="cTerm">${['Net30','Net45','Net60','Net15','即时结算'].map(x=>`<option ${(c.term||'Net30')===x?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="field"><label>结算币种</label><select id="cCurrency">${['USD','EUR','GBP','JPY','CNY'].map(x=>`<option ${(c.currency||'USD')===x?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="field span3"><label>POC 联系方式</label><div class="inline-table"><table><thead><tr><th>POC 姓名</th><th>邮箱</th><th>其他联系方式</th><th></th></tr></thead><tbody id="pocRows"></tbody></table></div><button class="btn sm" style="margin-top:9px" onclick="addPocRow()">＋ Add</button></div>
+ <div class="field span3"><label>合同原件上传</label><div class="uploadbox">⇧ 上传合同原件 <input type="file" id="contractUpload" accept=".pdf,.doc,.docx" multiple><span class="muted" id="contractNames">支持 PDF、DOC、DOCX</span></div></div>
+ ${field('合同有效期','cExpiry',c.expiry||'','date')}
+ <div class="field span3"><label>其他资质文件</label><div class="inline-table"><table><thead><tr><th>资质类型</th><th>文件</th><th>对应有效期</th><th></th></tr></thead><tbody id="certRows"></tbody></table></div><button class="btn sm" style="margin-top:9px" onclick="addCertRow()">＋ 添加资质</button></div>
+ <div class="field span3"><label>其他信息备注</label><textarea id="cBizNote">${esc(c.bizNote||'')}</textarea></div>
+ </div></div></div>`;
+ $('drawerBody').innerHTML=basic+biz;
+ (c.priceRows?.length?c.priceRows:[{}]).forEach(addPriceRow);(c.pocs?.length?c.pocs:[{}]).forEach(addPocRow);(c.certs||[]).forEach(addCertRow);
+ $('contractUpload').addEventListener('change',e=>$('contractNames').textContent=[...e.target.files].map(f=>f.name).join('、')||'支持 PDF、DOC、DOCX');
+ $('drawerFoot').style.display=read?'none':'flex';$('drawerBody').querySelectorAll('input,select,textarea,button').forEach(el=>{if(read)el.disabled=true});
+ $('channelDrawer').classList.add('show');
+}
+function closeChannelDrawer(){$('channelDrawer').classList.remove('show')}
+function addPriceRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="国家/地区" value="${esc(v.country||'')}"></td><td><input placeholder="APP" value="${esc(v.app||'')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPI" value="${esc(v.cpi||'')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPA" value="${esc(v.cpa||'')}"></td><td><input placeholder="%" value="${esc(v.cps||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('priceRows').appendChild(tr)}
+function addPocRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="POC 姓名" value="${esc(v.name||'')}"></td><td><input placeholder="邮箱" value="${esc(v.email||'')}"></td><td><input placeholder="电话 / IM" value="${esc(v.other||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('pocRows').appendChild(tr)}
+function addCertRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><select><option>媒体资质</option><option>主体资质</option><option>税务资质</option><option>其他证件</option></select></td><td><input type="file"></td><td><input type="date" value="${esc(v.date||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('certRows').appendChild(tr)}
+function saveChannelDrawer(){let name=$('cName').value.trim(),type=$('cType').value,entity=$('cEntity').value.trim(),owner=$('cOwner').value.trim(),adj=$('cAdjust').checked,rate=$('cRate').value;if(!name||!type||!entity||!owner){toast('请填写必填项：渠道名称、渠道类型、签约主体、负责人');return}if(adj&&(rate===''||+rate<0||+rate>100)){toast('Adjust 开启时，Adjust Rate 必须填写 0-100 之间的数值');return}let priceRows=[...document.querySelectorAll('#priceRows tr')].map(tr=>{let a=[...tr.querySelectorAll('input')].map(x=>x.value);return{country:a[0],app:a[1],cpi:a[2],cpa:a[3],cps:a[4]}}).filter(x=>x.country||x.app);let obj={id:editing<0?'CH-'+Date.now().toString().slice(-6):channels[editing].id,name,type,url:$('cUrl').value,mmp:[...document.querySelectorAll('.mmpCheck:checked')].map(x=>x.value).join(', '),profit:$('cProfit').value,risk:$('cRisk').value,adjust:adj,rate:adj?+rate:null,full:$('cFull').checked,note:$('cNote').value,pb:[$('cPB1').value,$('cPB2').value,$('cPB3').value],entity,owner,partner:$('cPartner').value,pay:$('cPay').value,term:$('cTerm').value,currency:$('cCurrency').value,expiry:$('cExpiry').value,pocs:[...document.querySelectorAll('#pocRows tr')].map(tr=>[...tr.querySelectorAll('input')].map(x=>x.value)),certs:[...document.querySelectorAll('#certRows tr')].map(tr=>({type:tr.querySelector('select').value,date:tr.querySelector('input[type=date]').value})),bizNote:$('cBizNote').value,status:$('cStatus').value,date:editing<0?new Date().toISOString().slice(0,10):channels[editing].date,prices:priceRows.length,priceRows};if(editing<0)channels.unshift(obj);else channels[editing]=obj;closeChannelDrawer();renderChannels();toast('渠道信息已保存（本地演示）')}
+function toggleAdjust(){let on=$('cAdjust').checked;$('cRate').disabled=!on;if(!on)$('cRate').value='';$('adjustText').textContent=on?'开启':'关闭'}
+
+function saveChannel(){let name=$('cName').value.trim(),type=$('cType').value,entity=$('cEntity').value.trim(),owner=$('cOwner').value.trim(),adj=$('cAdjust').checked,rate=$('cRate').value;if(!name||!type||!entity||!owner){toast('请填写必填项：渠道名称、渠道类型、签约主体、负责人');return}if(adj&&(rate===''||+rate<0||+rate>100)){toast('Adjust 开启时，Adjust Rate 必须填写 0-100 之间的数值');return}let c={id:editing<0?'CH-'+Date.now().toString().slice(-6):channels[editing].id,name,type,url:$('cUrl').value,mmp:$('cMmp').value,profit:$('cProfit').value,risk:$('cRisk').value,adjust:adj,rate:adj?+rate:null,full:$('cFull').checked,note:$('cNote').value,pb:[$('cPB1').value,$('cPB2').value,$('cPB3').value],entity,owner,partner:$('cPartner').value,pay:$('cPay').value,term:$('cTerm').value,currency:$('cCurrency').value,expiry:$('cExpiry').value,poc:$('cPoc').value,status:$('cStatus').value,bizNote:$('cBizNote').value,date:editing<0?new Date().toISOString().slice(0,10):channels[editing].date,prices:editing<0?0:channels[editing].prices};if(editing<0)channels.unshift(c);else channels[editing]=c;closeModal();renderChannels();toast('渠道信息已保存（本地演示）')}
+function renderWishFiles(){let q=$('wishChannelFilter').value.toLowerCase();let rows=wishFiles.filter(f=>!q||f.channel.toLowerCase().includes(q));$('wishFileRows').innerHTML=rows.map(f=>`<tr><td>${esc(f.channel)}</td><td>${esc(f.type||'—')}</td><td>${esc(f.listType)}</td><td>📎 ${esc(f.file)}</td><td>${f.rows}</td><td>${esc(f.by)}</td><td>${esc(f.time)}</td><td>${badge(f.status)}</td><td><button class="btn ghost" onclick="downloadWish('${esc(f.file)}')">下载</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">暂无导入记录</td></tr>'}
+function resetWishFilters(){$('wishTime').value='';$('wishChannelFilter').value='';renderWishFiles()}
+function importFiles(input,multi){let arr=[...input.files];if(!arr.length)return;let type=prompt('请选择导入文件类型：输入 Wish 或 Block','Wish');if(!type){input.value='';return}type=type.toLowerCase();if(!['wish','block'].includes(type)){toast('类型请输入 Wish 或 Block');input.value='';return}arr.forEach(f=>{let url=URL.createObjectURL(f);fileBlobs[f.name]=url;wishFiles.unshift({channel:'待关联渠道',type:'待关联',listType:type==='wish'?'Wish List':'Block List',file:f.name,rows:'待解析',by:'当前用户',time:new Date().toLocaleString('zh-CN'),status:'待解析',url})});renderWishFiles();toast(`${multi?'批量':'单个'}导入已接收 ${arr.length} 个文件；解析及渠道关联需后端支持`);input.value=''}
+function downloadWish(name){let f=wishFiles.find(x=>x.file===name);if(f?.url){let a=document.createElement('a');a.href=f.url;a.download=name;a.click()}else toast('演示数据无原始文件；正式环境从文件存储下载')}
+
+function renderAppMatch(){let app=$('amApps').value.split(',').map(x=>x.trim()).filter(Boolean),countries=vals('amCountries'),types=vals('amTypes'),status=vals('amStatus');let rows=appData.filter(r=>(!countries.length||countries.includes(r[3]))&&(!types.length||types.includes(r[1]))&&(!status.length||status.includes('All')||status.includes(r[2]))&&(!app.length||app.some(a=>r[0].toLowerCase().includes(a.toLowerCase())||a.toLowerCase().includes('com.'))));$('appMatchRows').innerHTML=rows.map(r=>`<tr>${r.map((v,i)=>`<td>${i===2?badge(v):v}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="15" class="empty">暂无匹配结果</td></tr>';$('amCount').textContent=rows.length+' 条结果 · '+$('amDays').value}
+function resetAppMatch(){ $('amApps').value='';clearMulti(['amTypes','amCountries','amStatus']);$('amDays').value='近3天';renderAppMatch()}
+function getWishRelation(row){
+ const listChannel=row[0],status=row[6],liveChannel=row[10];
+ if(status==='Block' && liveChannel===listChannel) return '在投命中 Block';
+ if(status==='Wish' && liveChannel===listChannel) return '已使用 Wish 渠道';
+ if(status==='Wish' && liveChannel!==listChannel) return '未使用其他 Wish 渠道';
+ return '在投渠道未知';
+}
+function renderWishMatch(){
+ let channels=vals('wmChannels'),countries=vals('wmCountries'),statuses=vals('wmStatuses'),relations=vals('wmRelations'),apps=vals('wmApps'),live=vals('wmLive');
+ let rows=wishData.map(r=>({r,relation:getWishRelation(r)})).filter(x=>{
+  let r=x.r;
+  return (!channels.length||channels.includes(r[0]))&&
+   (!countries.length||countries.includes(r[2]))&&
+   (!statuses.length||statuses.includes(r[6]))&&
+   (!relations.length||relations.includes(x.relation))&&
+   (!apps.length||apps.includes(r[7]))&&
+   (!live.length||live.includes(r[8]));
+ });
+ $('wishMatchRows').innerHTML=rows.map(({r,relation})=>`<tr>
+ <td>${esc(r[0])}</td>
+ <td>${badge(r[1])}</td>
+ <td>${esc(r[2])}</td>
+ <td>${badge(r[3])}</td>
+ <td>${esc(r[4])}</td>
+ <td>${esc(r[5])}</td>
+ <td>${badge(r[6])}</td>
+ <td><span class="tag gray">${esc(relation)}</span></td>
+ <td>${esc(r[7])}</td>
+ <td>${badge(r[8])}</td>
+ <td>${esc(r[9])}</td>
+ <td>${esc(r[10])}</td>
+ <td>${badge(r[11])}</td>
+ <td><a href="#" onclick="event.preventDefault();modal('Offer Manage · ${esc(r[12])}','<p><b>Offer：</b>${esc(r[12])}</p><p><b>Offer ID：</b>${esc(r[9])}</p><p><b>在投渠道：</b>${esc(r[10])}</p><p class=muted>此处为原型详情入口，正式环境跳转 Offer 管理系统。</p>')">${esc(r[12])}</a></td>
+ <td>${esc(r[13])}</td>
+ </tr>`).join('')||'<tr><td colspan="15" class="empty">暂无匹配结果</td></tr>';
+ $('wmCount').textContent=rows.length+' 条结果';
+}
+function resetWishMatch(){clearMulti(['wmChannels','wmCountries','wmStatuses','wmRelations','wmApps','wmLive']);renderWishMatch()}
+const metricDefs=[['渠道数量','28'],['Wish APP','1,286'],['Block APP','164'],['Click','182,640'],['Install','12,426'],['Event','31,205'],['CR (%)','6.92%'],['ER (%)','3.71%'],['Payout ($)','$12,306'],['Revenue ($)','$18,642'],['ROI (%)','51.5%'],['Reject','426'],['Reject Rate (%)','3.42%']];
+function chart(id,sets){let colors=['#356df3','#15966a','#e99a35'];let svg=$(id);svg.innerHTML=[0,1,2,3].map(i=>`<line x1="25" y1="${20+i*38}" x2="490" y2="${20+i*38}" stroke="#edf0f5"/>`).join('')+sets.map((a,k)=>`<polyline points="${a.map((v,i)=>`${30+i*73},${155-v*1.25}`).join(' ')}" fill="none" stroke="${colors[k]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`).join('')+[1,2,3,4,5,6,7].map((v,i)=>`<text x="${30+i*73}" y="178" text-anchor="middle" font-size="10" fill="#98a2b3">${v}日</text>`).join('')}
+function updateDashboard(){$('metrics').innerHTML=metricDefs.map(x=>`<div class="metric"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');chart('trend1',[[28,40,36,52,49,64,78],[18,26,24,38,35,48,58],[5,9,8,13,12,17,22]]);chart('trend2',[[25,35,33,48,45,60,72],[35,42,40,57,54,70,86],[12,17,15,20,19,24,29]]);updatePie();updateRanking()}
+function updatePie(){let dim=$('pieDim').value,metric=$('pieMetric').value,labels=dim==='国家'?['US','GB','DE','JP','其他']:['XDJ','DDJ','EMU','激励流量','程序化流量'];let vals=[38,25,17,12,8],colors=['#356df3','#15966a','#e99a35','#9878e8','#d86b75'];$('pieContent').innerHTML=labels.map((x,i)=>`<div class="barrow"><span>${x}</span><div class="bar"><i style="width:${vals[i]}%;background:${colors[i]}"></i></div><b>${vals[i]}%</b></div>`).join('')+`<div class="muted">${metric} 按 ${dim} 分布 · 示例数据</div>`}
+function updateRanking(){let dim=$('rankDim').value,metric=$('rankMetric').value,type=$('rankType').value;let names=dim==='国家'?['US','GB','DE','JP','KR','BR','CA','AU','FR','IN']:['XDJ','DDJ','EMU','激励流量','程序化流量','ZJ'];let base=names.map((n,i)=>({n,v:metric==='ROI'?[0,0,12,20,28,42,55,68,79,90][i]:(metric==='WishApp'?[0,0,4,12,24,36,48,62,78,95][i]:[0,0,10,18,26,40,54,68,82,100][i]),click:18200-i*900,install:1200-i*65,event:3200-i*210,cr:(6.9-i*.25).toFixed(2)+'%',er:(3.7-i*.12).toFixed(2)+'%',payout:1200-i*70,revenue:1800-i*90,roi:(51-i*4).toFixed(1)+'%',reject:40-i*3,rr:(3.4-i*.2).toFixed(2)+'%'}));base.sort((a,b)=>type==='Top10'?b.v-a.v:a.v-b.v);let rows=type==='Top10'?base.slice(0,10):base.slice(0,10);let metricKey={Install:'install',Event:'event',ROI:'roi',WishApp:'v'}[metric];$('rankBars').innerHTML=rows.map((x,i)=>`<div class="barrow"><span>${i+1}. ${x.n}</span><div class="bar"><i style="width:${Math.max(3,x.v)}%"></i></div><b>${x.v}</b></div>`).join('');$('rankRows').innerHTML=rows.map(x=>`<tr><td>${x.n}</td><td>${x.click.toLocaleString()}</td><td class="${metric==='Install'?'highlight':''}">${x.install.toLocaleString()}</td><td class="${metric==='Event'?'highlight':''}">${x.event.toLocaleString()}</td><td>${x.cr}</td><td>${x.er}</td><td>$${x.payout.toLocaleString()}</td><td>$${x.revenue.toLocaleString()}</td><td class="${metric==='ROI'?'highlight':''}">${x.roi}</td><td> ${x.reject}</td><td>${x.rr}</td></tr>`).join('')}
+
+function toggleMulti(id){document.querySelectorAll('.multi-wrap.open').forEach(w=>{if(w.id!=='wrap-'+id)w.classList.remove('open')});$('wrap-'+id).classList.toggle('open')}
+function syncMulti(id){let chosen=[...$('wrap-'+id).querySelectorAll('input:checked')].map(x=>x.value);$('text-'+id).textContent=chosen.length?chosen.join('、'):'请选择'}
+function vals(id){let w=$('wrap-'+id);return w?[...w.querySelectorAll('input:checked')].map(x=>x.value):[]}
+function clearMulti(ids){ids.forEach(id=>{let w=$('wrap-'+id);if(w){w.querySelectorAll('input').forEach(x=>x.checked=false);syncMulti(id)}})}
+document.addEventListener('click',e=>{if(!e.target.closest('.multi-wrap'))document.querySelectorAll('.multi-wrap.open').forEach(w=>w.classList.remove('open'))});
+function exportTable(id,filename){let table=$(id).closest('table');let rows=[...table.querySelectorAll('thead tr,tbody tr')].map(tr=>[...tr.cells].map(td=>'"'+td.innerText.replace(/"/g,'""').replace(/\s+/g,' ').trim()+'"').join(','));let blob=new Blob(["\ufeff"+rows.join("\r\n")],{type:'text/csv;charset=utf-8;'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();URL.revokeObjectURL(a.href);toast('已导出当前查询结果')}
+
+function init(){renderChannels();renderWishFiles();renderAppMatch();renderWishMatch()}
+init();
+
+/* Integrated dashboard logic */
+
+
+const contribution={
+'Revenue':[['优量互动',32000],['星河科技',22000],['AdNova Network',15000],['蓝鲸传媒',11000],['橙子出海',9000],['其他',7000]],
+'ROI':[['优量互动',68],['星河科技',52],['AdNova Network',24],['蓝鲸传媒',46],['橙子出海',72],['其他',31]],
+'Install':[['优量互动',3200],['星河科技',2400],['AdNova Network',1800],['蓝鲸传媒',1300],['橙子出海',900],['其他',700]],
+'Event':[['优量互动',8400],['星河科技',6200],['AdNova Network',4100],['蓝鲸传媒',3200],['橙子出海',2400],['其他',1800]],
+'Payout':[['优量互动',18000],['星河科技',14000],['AdNova Network',12000],['蓝鲸传媒',8000],['橙子出海',6000],['其他',5000]],
+'Click':[['优量互动',42000],['星河科技',33000],['AdNova Network',28000],['蓝鲸传媒',21000],['橙子出海',16000],['其他',12000]]
+};
+const dimData={
+'App':[['com.game.alpha',320,250,210,84,40,3200],['com.shop.beta',260,220,180,81.8,40,2500],['com.video.gamma',180,160,120,75,40,1800],['com.finance.delta',120,110,80,72.7,30,1200]],
+'国家':[['US',280,420,240,57.1,180,5200],['BR',520,180,150,83.3,30,1800],['GB',180,160,130,81.3,30,2100],['DE',140,130,105,80.8,25,1600],['JP',120,110,90,81.8,20,1400]],
+'渠道类型':[['XDJ',320,400,280,70,120,4300],['DDJ',220,280,190,67.9,90,3100],['EMU',180,160,120,75,40,1900],['激励流量',250,210,160,76.2,50,2400],['程序化流量',150,180,100,55.6,80,1600],['ZJ',80,90,65,72.2,25,900]],
+'OS':[['iOS',420,500,340,68,160,4800],['Android',620,700,470,67.1,230,6400]],
+'PB OS':[['iOS',0,420,300,71.4,120,4200],['Android',0,780,510,65.4,270,7000]]
+};
+function dash_fmt(n){return n.toLocaleString('en-US')}
+
+function dash_renderMetrics(){
+ let items=[
+  {n:'渠道数量',v:'28',sub:'全部渠道：36',d:'+2.1% 环比'},
+  {n:'Wish App 数量',v:'1,286',sub:'预算 App：1,000',d:'+8.6% 环比'},
+  {n:'App 覆盖率',v:'72.0%',sub:'已覆盖预算 App：720',d:'+1.8pp 环比'},
+  {n:'Click',v:'182,640',d:'+15.2% 环比'},
+  {n:'Install',v:'12,426',d:'+11.8% 环比'},
+  {n:'Event',v:'31,205',d:'+9.5% 环比'},
+  {n:'CR (%)',v:'6.80%',d:'+0.4pp 环比'},
+  {n:'ER (%)',v:'2.51%',d:'+0.2pp 环比'},
+  {n:'Payout ($)',v:'$12,306',d:'+7.2% 环比'},
+  {n:'Revenue ($)',v:'$18,642',d:'+18.4% 环比'},
+  {n:'ROI (%)',v:'51.5%',d:'+4.8pp 环比'}
+ ];
+ $('metrics').innerHTML=items.map(x=>`<div class="metric"><div class="name">${x.n}</div><strong>${x.v}</strong><div class="delta">${x.d}</div>${x.sub?`<div class="submetric">${x.sub}</div>`:''}</div>`).join('');
+}
+function dash_drawChart(id,series){let colors=['#356df3','#15966a','#e99a35'],svg=$(id);let max=Math.max(...series.flatMap(s=>s.v));let lines=series.map((s,k)=>`<polyline points="${s.v.map((v,i)=>`${35+i*78},${165-v/max*125}`).join(' ')}" fill="none" stroke="${colors[k]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`).join('');let grid=[0,1,2,3].map(i=>`<line x1="28" y1="${25+i*40}" x2="550" y2="${25+i*40}" stroke="#edf0f5"/>`).join('');let labels=['D-6','D-5','D-4','D-3','D-2','D-1','今天'].map((x,i)=>`<text x="${35+i*78}" y="190" text-anchor="middle" font-size="10" fill="#98a2b3">${x}</text>`).join('');svg.innerHTML=grid+lines+labels}
+function dash_renderCharts(){dash_drawChart('chartA',[{v:[40,52,48,67,60,78,92]},{v:[24,30,29,40,38,52,62]},{v:[8,11,9,15,13,18,20]}]);dash_drawChart('chartB',[{v:[38,44,42,57,54,70,78]},{v:[48,55,53,70,66,82,100]},{v:[25,30,28,38,35,42,48]}])}
+
+function dash_renderContribution(){
+ let m=$('conMetric').value,d=$('conDim').value;
+ let data=contribution[m].map(x=>[x[0],x[1]]);
+ if(d!=='渠道'){
+  let names=d==='国家'?['US','BR','GB','DE','JP']:d==='渠道类型'?['XDJ','DDJ','EMU','激励流量','程序化流量','ZJ']:['iOS','Android'];
+  let base=contribution[m].reduce((a,x)=>a+x[1],0);
+  let weights=names.map((_,i)=>[32,24,18,12,8,6][i]||0);
+  let sum=weights.reduce((a,b)=>a+b,0);
+  data=names.map((n,i)=>[n,Math.round(base*weights[i]/sum)]);
+ }
+ let total=data.reduce((a,x)=>a+x[1],0);
+ let colors=['#356df3','#15966a','#e99a35','#9878e8','#d86b75','#19a6b8'];
+ let radius=88,cx=110,cy=110,circ=2*Math.PI*radius,offset=0;
+ let arcs=data.map((x,i)=>{
+   let pct=total?x[1]/total:0, dash=pct*circ, gap=circ-dash;
+   let el=`<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${colors[i%colors.length]}" stroke-width="30" stroke-dasharray="${dash} ${gap}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"/>`;
+   offset+=dash;return el;
+ }).join('');
+ $('conPie').innerHTML=`<svg class="pie-svg" viewBox="0 0 220 220" role="img" aria-label="${m} 按 ${d} 的贡献占比">${arcs}<text x="110" y="103" text-anchor="middle" font-size="12" fill="#8792a3">${m}</text><text x="110" y="126" text-anchor="middle" font-size="19" font-weight="700" fill="#26354e">${m==='ROI'?'%':'总量'}</text></svg>`;
+ $('conLegend').innerHTML=data.map((x,i)=>`<div class="pie-legend-item"><span class="label"><i class="pie-swatch" style="background:${colors[i%colors.length]}"></i>${x[0]}</span><b>${(x[1]/total*100).toFixed(1)}%</b></div>`).join('');
+}
+function dash_renderSupply(){
+ let d=$('supplyDim').value,rows=dimData[d];
+ let supply=rows.reduce((a,r)=>a+r[1],0),demand=rows.reduce((a,r)=>a+r[2],0),overlap=rows.reduce((a,r)=>a+r[3],0),coverage=demand?overlap/demand*100:0,unmatched=Math.max(0,demand-overlap);
+ let max=Math.max(supply,demand,1),circ=105,cx=275,cy=125;
+ $('supplyVenn').innerHTML=`<svg class="venn-graphic" viewBox="0 0 680 280" role="img" aria-label="${d} 渠道资源与预算需求覆盖关系">
+ <defs><clipPath id="rightCircle"><circle cx="390" cy="125" r="105"/></clipPath></defs>
+ <circle cx="275" cy="125" r="105" fill="#4f83f5" fill-opacity=".42" stroke="#356df3" stroke-width="2"/>
+ <circle cx="390" cy="125" r="105" fill="#21a879" fill-opacity=".38" stroke="#15966a" stroke-width="2"/>
+ <circle cx="275" cy="125" r="105" fill="#15966a" fill-opacity=".52" clip-path="url(#rightCircle)"/>
+ <text x="220" y="111" text-anchor="middle" font-size="15" fill="#234b9e" font-weight="700">渠道资源</text>
+ <text x="220" y="140" text-anchor="middle" font-size="24" fill="#234b9e" font-weight="700">${dash_fmt(supply)}</text>
+ <text x="445" y="111" text-anchor="middle" font-size="15" fill="#11734f" font-weight="700">预算需求</text>
+ <text x="445" y="140" text-anchor="middle" font-size="24" fill="#11734f" font-weight="700">${dash_fmt(demand)}</text>
+ <text x="333" y="115" text-anchor="middle" font-size="12" fill="#174d40" font-weight="700">覆盖</text>
+ <text x="333" y="140" text-anchor="middle" font-size="20" fill="#174d40" font-weight="700">${dash_fmt(overlap)}</text>
+ <text x="275" y="255" text-anchor="middle" font-size="12" fill="#647187">渠道资源集合</text>
+ <text x="390" y="255" text-anchor="middle" font-size="12" fill="#647187">预算需求集合</text>
+ </svg>`;
+ $('supplyStats').innerHTML=`<div class="supply-stat"><small>预算覆盖率</small><b>${coverage.toFixed(1)}%</b></div><div class="supply-stat"><small>重叠匹配数</small><b>${dash_fmt(overlap)}</b></div><div class="supply-stat"><small>未覆盖预算需求</small><b>${dash_fmt(unmatched)}</b></div>`;
+}
+function renderWishAppRanking(){
+ const rows=[
+ ['com.game.alpha',8],['com.shop.beta',6],['com.video.gamma',5],['com.finance.delta',4],
+ ['com.travel.epsilon',3],['com.music.zeta',2],['com.food.theta',2],['com.health.eta',1],
+ ['com.photo.iota',1],['com.news.kappa',1]
+ ];
+ $('wishAppRows').innerHTML=rows.slice(0,10).map((r,i)=>`<tr><td>${i+1}</td><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+}
+function dash_renderQuality(){
+ let metric=$('deltaMetric').value,dimension=$('rankDimension').value,period=+$('period').value;
+ $('deltaColHead').textContent=metric+' 差值';
+ const channelBase=[
+  ['优量互动',18200,1200,3200,68,40,3.4,180],
+  ['星河科技',15300,980,2700,61,32,2.8,155],
+  ['AdNova Network',12800,760,1900,42,55,5.2,120],
+  ['蓝鲸传媒',9600,650,1600,48,18,2.1,105],
+  ['橙子出海',8400,580,1450,55,14,2.4,96],
+  ['Peak Performance',7200,490,1210,46,20,3.0,85],
+  ['Nova Media',6800,430,980,39,36,4.5,76],
+  ['Bright Ads',5900,390,860,43,15,2.7,68],
+  ['Global Reach',5100,340,720,41,19,3.1,61],
+  ['Mobi Network',4600,300,650,37,22,3.8,55],
+  ['Ocean Media',4100,260,590,35,17,4.1,42],
+  ['Spark Traffic',3700,230,510,33,25,5.0,35]
+ ];
+ const deltas={Install:[180,155,120,105,96,85,76,68,61,55,42,35],Event:[520,470,390,340,300,260,220,195,170,150,120,95],Revenue:[4200,3600,3100,2700,2300,1900,1600,1400,1200,1000,800,650]}[metric];
+ let raw=channelBase.map((r,i)=>({name:r[0],click:r[1],install:r[2],event:r[3],cr:(r[2]/r[1]*100).toFixed(2)+'%',er:(r[3]/r[2]*100).toFixed(2)+'%',payout:12000-i*850,revenue:18000-i*1200,roi:((6000-i*250)/(12000-i*850)*100).toFixed(1)+'%',reject:r[5],rejectRate:r[6].toFixed(2)+'%',delta:deltas[i]*(period/7)}));
+ let rows=raw;
+ if(dimension==='国家') rows=['US','BR','GB','DE','JP','KR','CA','AU','FR','IN','MX','ID'].map((n,i)=>({...raw[i],name:n}));
+ else if(dimension==='渠道类型') rows=['XDJ','DDJ','EMU','激励流量','程序化流量','ZJ'].map((n,i)=>({...raw[i],name:n}));
+ else if(dimension==='OS') rows=['iOS','Android'].map((n,i)=>({...raw[i],name:n}));
+ else if(dimension==='PB OS') rows=['iOS','Android'].map((n,i)=>({...raw[i],name:n}));
+ rows.sort((a,b)=>b.delta-a.delta);rows=rows.slice(0,10);
+ $('qualityRows').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${r.name}</b></td><td>${r.click.toLocaleString('en-US')}</td><td>${r.install.toLocaleString('en-US')}</td><td>${r.cr}</td><td>${r.event.toLocaleString('en-US')}</td><td>${r.er}</td><td>$${r.payout.toLocaleString('en-US')}</td><td>$${r.revenue.toLocaleString('en-US')}</td><td>${r.roi}%</td><td>${r.reject}</td><td>${r.rejectRate}</td><td class="highlight">+${Math.round(r.delta).toLocaleString('en-US')}</td></tr>`).join('');
+}
+function dash_refresh(){dash_renderMetrics();dash_renderCharts();dash_renderContribution();dash_renderSupply();renderWishAppRanking();dash_renderQuality()}
+function dash_resetFilters(){['period','channel','type','app','os','pbos'].forEach(id=>$(id).value='');$('period').value='7';dash_refresh()}
+
+
+dash_refresh();
+
 </script></body></html>
