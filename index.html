@@ -281,6 +281,39 @@
 #appMatch .field .multi-option span,#wishMatch .field .multi-option span{overflow:hidden;text-overflow:ellipsis}
 
 [hidden]{display:none!important}
+
+/* Channel action dialogs: operation log, application history and data drawer */
+.action-modal .modalcard{width:min(1320px,98vw);max-height:94vh;border-radius:8px}
+.action-modal .modalhead{padding:13px 18px;font-size:14px}
+.action-modal .modalbody{padding:14px 18px}
+.action-modal .modalfoot{display:none}
+.record-table{width:100%;border-collapse:collapse;white-space:nowrap}
+.record-table th{background:#fafbfd;color:#7b8798;font-size:12px;padding:12px;text-align:left;border-bottom:1px solid var(--line)}
+.record-table td{padding:13px 12px;font-size:13px;border-bottom:1px solid #eef1f5;color:#475467}
+.record-table .link{color:var(--blue);cursor:pointer}
+.status-pill{display:inline-block;padding:3px 9px;border-radius:16px;background:#edf3ff;color:#356df3;font-size:11px}
+.data-dialog{background:#f6f8fc;padding:10px;border-radius:8px}
+.data-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.data-toolbar .group{display:flex;align-items:center;gap:7px;padding:0}
+.data-chip{border:1px solid #dce3ed;background:#fff;color:#667085;border-radius:16px;padding:5px 13px;font-size:12px}
+.data-chip.active{background:#edf3ff;border-color:#bcd0ff;color:#356df3}
+.data-check{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#596579;margin-left:10px}
+.data-check input{accent-color:#356df3}
+.data-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:10px}
+.data-metric{background:#fff;border:1px solid #e7ebf2;border-radius:7px;padding:10px 12px;min-height:62px}
+.data-metric small{display:block;color:#8792a3;font-size:11px}
+.data-metric b{display:block;color:#26354e;font-size:19px;margin-top:3px}
+.data-chart{background:#fff;border:1px solid #e7ebf2;border-radius:8px;padding:11px 13px;margin-bottom:9px}
+.data-chart h4{font-size:12px;margin:0 0 7px;color:#344054}
+.data-chart svg{width:100%;height:125px;display:block}
+.data-legend{display:flex;gap:13px;flex-wrap:wrap;color:#7b8798;font-size:10px}
+.data-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.data-detail{background:#fff;border:1px solid #e7ebf2;border-radius:8px;overflow:auto}
+.data-detail-head{display:flex;justify-content:space-between;padding:11px 13px;border-bottom:1px solid #edf0f5;font-size:12px;font-weight:650}
+.data-detail table{min-width:950px}
+.data-detail th,.data-detail td{font-size:10px;padding:9px 8px}
+@media(max-width:900px){.data-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.action-modal{padding:6px}.action-modal .modalcard{width:99vw}}
+
 </style></head>
 <body>
 <div class="app"><aside class="sidebar">
@@ -513,12 +546,61 @@ function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setT
 function goPage(p){['channelsPage','matchingPage','dashboardPage'].forEach(id=>$(id).hidden=id!==p+'Page');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===p));$('crumb').textContent=p==='channels'?'渠道管理':p==='matching'?'渠道资源匹配':'渠道看板';if(p==='matching')goMatchTab('wishManage');if(p==='dashboard')dash_refresh()}
 function goMatchTab(t){['wishManage','appMatch','wishMatch'].forEach(id=>$(id).hidden=id!==t);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))}
 function badge(v){let c=['高','Wish','导入成功','投放中'].includes(v)?'green':['中','Block','待解析'].includes(v)?'orange':['高风险','失败'].includes(v)?'red':'gray';return `<span class="tag ${c}">${esc(v)}</span>`}
-function renderChannels(){let n=$('fName').value.toLowerCase(),s=$('fStatus').value,t=$('fType').value,m=$('fMmp').value,p=$('fProfit').value,r=$('fRisk').value;let list=channels.filter(c=>(!n||c.name.toLowerCase().includes(n)||c.id.toLowerCase().includes(n))&&(!s||c.status===s)&&(!t||c.type===t)&&(!m||c.mmp.includes(m))&&(!p||c.profit===p)&&(!r||c.risk===r));$('channelRows').innerHTML=list.map(c=>{let i=channels.indexOf(c);return `<tr><td><b>${esc(c.name)}</b><div class="muted">${c.id}</div></td><td>${badge(c.type)}</td><td><button class="countlink" onclick="modal('地区 & 单价 · ${esc(c.name)}','<div class=\\'empty\\'>此初版沿用原渠道模块入口，地区单价编辑组件待下一轮细化。</div>')">${c.prices}</button></td><td>${esc(c.mmp)}</td><td>${badge(c.profit)}</td><td>${badge(c.risk)}</td><td><button class="btn sm" onclick="showPB(${i})">查看</button></td><td>${esc(c.owner)}</td><td>${c.date}</td><td><div class="actions"><button class="btn ghost" onclick="toast('操作记录（演示）')">操作记录</button><button class="btn ghost" onclick="toast('申请记录（演示）')">申请记录</button><button class="btn ghost" onclick="openChannel(${i},true)">详情</button><button class="btn ghost" onclick="openChannel(${i},false)">编辑</button><button class="btn ghost" onclick="toast('渠道数据（演示）')">数据</button><button class="btn ghost" onclick="dept(${i})">部门分配</button></div></td></tr>`}).join('');$('channelCount').textContent=list.length+' 条';$('shown').textContent=list.length}
+function renderChannels(){let n=$('fName').value.toLowerCase(),s=$('fStatus').value,t=$('fType').value,m=$('fMmp').value,p=$('fProfit').value,r=$('fRisk').value;let list=channels.filter(c=>(!n||c.name.toLowerCase().includes(n)||c.id.toLowerCase().includes(n))&&(!s||c.status===s)&&(!t||c.type===t)&&(!m||c.mmp.includes(m))&&(!p||c.profit===p)&&(!r||c.risk===r));$('channelRows').innerHTML=list.map(c=>{let i=channels.indexOf(c);return `<tr><td><b>${esc(c.name)}</b><div class="muted">${c.id}</div></td><td>${badge(c.type)}</td><td><button class="countlink" onclick="modal('地区 & 单价 · ${esc(c.name)}','<div class=\\'empty\\'>此初版沿用原渠道模块入口，地区单价编辑组件待下一轮细化。</div>')">${c.prices}</button></td><td>${esc(c.mmp)}</td><td>${badge(c.profit)}</td><td>${badge(c.risk)}</td><td><button class="btn sm" onclick="showPB(${i})">查看</button></td><td>${esc(c.owner)}</td><td>${c.date}</td><td><div class="actions"><button class="btn ghost" onclick="showOperationLogs(${i})">操作记录</button><button class="btn ghost" onclick="showApplicationRecords(${i})">申请记录</button><button class="btn ghost" onclick="openChannel(${i},true)">详情</button><button class="btn ghost" onclick="openChannel(${i},false)">编辑</button><button class="btn ghost" onclick="showChannelData(${i})">数据</button><button class="btn ghost" onclick="dept(${i})">部门分配</button></div></td></tr>`}).join('');$('channelCount').textContent=list.length+' 条';$('shown').textContent=list.length}
 function resetFilters(){['fName','fStatus','fType','fMmp','fProfit','fRisk'].forEach(id=>$(id).value='');renderChannels()}
 function showPB(i){let p=channels[i].pb;modal('PB 地址 · '+channels[i].name,`<p><b>Install：</b>${esc(p[0]||'未配置')}</p><p><b>Event：</b>${esc(p[1]||'未配置')}</p><p><b>Reject：</b>${esc(p[2]||'未配置')}</p>`)}
 function dept(i){modal('部门分配 · '+channels[i].name,`<label><input type="checkbox"> 增长业务中心</label><p style="padding-left:22px"><label><input type="checkbox"> 海外商务部</label>　<label><input type="checkbox"> 渠道运营部</label></p><label><input type="checkbox"> 产品中心</label><p><button class="btn primary" onclick="closeModal();toast('部门分配已保存（演示）')">保存分配</button></p>`)}
 function modal(title,body,foot){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalFoot').innerHTML=foot||'<button class="btn" onclick="closeModal()">关闭</button>';$('modal').classList.add('show')}
-function closeModal(){$('modal').classList.remove('show')}
+function closeModal(){$('modal').classList.remove('show','action-modal')}
+
+function showOperationLogs(i){
+ const c=channels[i];
+ const rows=[
+  ['林一凡','更新渠道商务信息','2026-12-16 15:32:08'],
+  ['系统管理员','创建渠道档案','2026-10-12 10:21:16']
+ ];
+ const body=`<div class="tablewrap"><table class="record-table"><thead><tr><th style="width:25%">操作人</th><th style="width:35%">操作内容</th><th>操作时间</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+ modal('操作记录 · '+c.name,body);$('modal').classList.add('action-modal');
+}
+function showApplicationRecords(i){
+ const c=channels[i];
+ const rows=[
+  {name:'渠道接入申请',applicant:'林一凡',submit:'2026-10-10 11:20',approve:'2026-10-11 16:40',status:'已通过'},
+  {name:'价格调整申请',applicant:'王小明',submit:'2026-11-03 09:12',approve:'—',status:'审批中'}
+ ];
+ const body=`<div class="tablewrap"><table class="record-table"><thead><tr><th>名称</th><th>申请人</th><th>提交时间</th><th>审批时间</th><th>审批状态</th><th>详情</th></tr></thead><tbody>${rows.map((r,k)=>`<tr><td>${r.name}</td><td>${r.applicant}</td><td>${r.submit}</td><td>${r.approve}</td><td><span class="status-pill">${r.status}</span></td><td><a class="link" onclick="openApplicationDetail(${i},${k})">查看详情</a></td></tr>`).join('')}</tbody></table></div>`;
+ modal('申请记录 · '+c.name,body);$('modal').classList.add('action-modal');
+}
+function openApplicationDetail(i,k){
+ closeModal();openChannel(i,true);
+}
+function showChannelData(i){
+ const c=channels[i];
+ const body=`<div class="data-dialog">
+  <div class="data-toolbar"><div class="group"><button class="data-chip active" data-range="7" onclick="setDataRange(this,7)">近7天</button><button class="data-chip" data-range="14" onclick="setDataRange(this,14)">近14天</button><button class="data-chip" data-range="30" onclick="setDataRange(this,30)">近30天</button></div><div class="group"><label class="data-check"><input type="checkbox" checked onchange="toggleDataType()" value="CTV">CTV</label><label class="data-check"><input type="checkbox" checked onchange="toggleDataType()" value="CTA">CTA</label><label class="data-check"><input type="checkbox" checked onchange="toggleDataType()" value="VTA">VTA</label></div></div>
+  <div class="data-metrics" id="channelDataMetrics"></div>
+  <div class="data-chart"><h4>发送趋势 · 总发送 / 成功发送 / 失败发送</h4><svg id="sendTrend" viewBox="0 0 900 130" preserveAspectRatio="none"></svg><div class="data-legend"><span><i style="background:#356df3"></i>总发送</span><span><i style="background:#15966a"></i>成功发送</span><span><i style="background:#e99a35"></i>失败发送</span></div></div>
+  <div class="data-chart"><h4>效果趋势 · 安装 / 事件 / Revenue / CR / ER / Payout / ROI</h4><svg id="effectTrend" viewBox="0 0 900 130" preserveAspectRatio="none"></svg><div class="data-legend"><span><i style="background:#356df3"></i>安装</span><span><i style="background:#15966a"></i>事件</span><span><i style="background:#e99a35"></i>Revenue</span><span><i style="background:#8b6ac8"></i>CR</span><span><i style="background:#d86b75"></i>ER</span><span><i style="background:#19a6b8"></i>Payout</span><span><i style="background:#667085"></i>ROI</span></div></div>
+  <div class="data-detail"><div class="data-detail-head"><span>数据明细</span><span style="color:#8792a3;font-weight:400">按日期汇总</span></div><table><thead><tr><th>Date</th><th>投放类型</th><th>总发送</th><th>成功发送</th><th>失败发送</th><th>安装</th><th>事件</th><th>Revenue</th><th>CR</th><th>ER</th><th>Payout</th><th>ROI</th></tr></thead><tbody id="channelDataRows"></tbody></table></div>
+ </div>`;
+ modal('渠道数据 · '+c.name,body);$('modal').classList.add('action-modal');renderChannelData(7);
+}
+let channelDataRange=7;
+function setDataRange(btn,n){document.querySelectorAll('.data-chip').forEach(x=>x.classList.toggle('active',x===btn));renderChannelData(n)}
+function toggleDataType(){renderChannelData(channelDataRange)}
+function renderChannelData(n){
+ channelDataRange=n;
+ const selected=[...document.querySelectorAll('.data-check input:checked')].map(x=>x.value);
+ const scale=selected.length/3||0;
+ const metrics=[['总发送','128,640'],['成功发送','121,806'],['失败发送','6,834'],['安装','8,426'],['事件','31,205'],['Revenue','$18,642'],['CR','6.92%'],['ER','3.71'],['Payout','$12,306'],['ROI','1.51']];
+ $('channelDataMetrics').innerHTML=metrics.map((x,i)=>`<div class="data-metric"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+ const makeLine=(values,color)=>`<polyline points="${values.map((v,i)=>`${35+i*135},${105-v}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+ let grid=[25,55,85,115].map(y=>`<line x1="25" y1="${y}" x2="880" y2="${y}" stroke="#edf0f5"/>`).join('');
+ $('sendTrend').innerHTML=grid+makeLine([54,68,80,80,72,64,65],'#356df3')+makeLine([49,63,75,75,67,59,60],'#15966a')+makeLine([5,6,5,6,5,5,5],'#e99a35')+[0,1,2,3,4,5,6].map((x)=>`<text x="${35+x*135}" y="127" text-anchor="middle" font-size="9" fill="#98a2b3">${x+1}日</text>`).join('');
+ $('effectTrend').innerHTML=grid+makeLine([40,55,68,68,60,52,54],'#356df3')+makeLine([60,78,95,95,84,73,75],'#15966a')+makeLine([28,37,42,42,38,34,35],'#e99a35')+makeLine([18,22,25,25,22,20,21],'#8b6ac8')+makeLine([14,17,19,19,17,15,16],'#d86b75')+makeLine([31,38,44,44,40,36,37],'#19a6b8')+makeLine([22,27,32,32,29,26,27],'#667085')+[0,1,2,3,4,5,6].map(x=>`<text x="${35+x*135}" y="127" text-anchor="middle" font-size="9" fill="#98a2b3">${x+1}日</text>`).join('');
+ const base=['18,240','17,310','930','1,204','4,458','$2,663','6.97%','3.71','$1,758','1.51'];
+ $('channelDataRows').innerHTML=Array.from({length:n},(_,i)=>{let day=18-i;return `<tr><td>2026-12-${String(day).padStart(2,'0')}</td><td>${selected.join(' / ')||'—'}</td>${base.map(v=>`<td>${v}</td>`).join('')}</tr>`}).join('');
+}
 
 function openChannel(i=-1,read=false){
  editing=i;let c=i<0?{}:channels[i];$('drawerTitle').textContent=read?'渠道详情':i<0?'新增渠道':'编辑渠道';

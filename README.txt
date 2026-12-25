@@ -1,5 +1,3 @@
-渠道管理系统 V3.1
+渠道管理系统 V3.2
 
-GitHub Pages 部署：将 index.html 上传到仓库根目录；然后在 Settings -> Pages 中选择 Deploy from a branch，Branch 选择 main，目录选择 /(root)，保存并等待部署完成。
-
-本原型为单文件 HTML，CSS 和 JavaScript 已内嵌，无需额外资源文件夹。
+将 index.html 上传到 GitHub 仓库根目录并覆盖旧版。GitHub Pages 保持 main / (root) 发布设置即可。此原型为单文件 HTML，无需额外 assets。
