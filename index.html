@@ -314,6 +314,12 @@
 .data-detail th,.data-detail td{font-size:10px;padding:9px 8px}
 @media(max-width:900px){.data-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.action-modal{padding:6px}.action-modal .modalcard{width:99vw}}
 
+
+.quick-dates{display:flex;gap:7px;flex-wrap:wrap}
+#dashboardPage .filters{grid-template-columns:repeat(4,minmax(150px,1fr))}
+@media(max-width:1100px){#dashboardPage .filters{grid-template-columns:repeat(3,minmax(130px,1fr))}}
+@media(max-width:760px){#dashboardPage .filters{grid-template-columns:repeat(2,minmax(120px,1fr))}}
+#modalPriceRows input{min-width:100px}
 </style></head>
 <body>
 <div class="app"><aside class="sidebar">
@@ -338,8 +344,13 @@
  <div class="head"><div><h1>渠道资源匹配</h1><div class="muted">Wish 文件管理及 App / Wish 资源匹配</div></div></div>
  <div class="subnav"><button class="tab active" data-tab="wishManage" onclick="goMatchTab('wishManage')">Wish 管理</button><button class="tab" data-tab="appMatch" onclick="goMatchTab('appMatch')">App 匹配</button><button class="tab" data-tab="wishMatch" onclick="goMatchTab('wishMatch')">Wish 匹配</button></div>
  <section id="wishManage">
-  <div class="head"><div><h2>Wish 管理</h2><div class="muted">一个 Wish / Block List 文件对应一条导入记录</div></div><div><button class="btn" onclick="document.getElementById('batchFiles').click()">批量导入</button> <button class="btn primary" onclick="document.getElementById('singleFile').click()">＋ 导入</button><input hidden id="singleFile" type="file" accept=".csv,.xls,.xlsx" onchange="importFiles(this,false)"><input hidden id="batchFiles" type="file" multiple accept=".csv,.xls,.xlsx" onchange="importFiles(this,true)"></div></div>
-  <div class="panel"><div class="filters" style="grid-template-columns:repeat(3,minmax(160px,1fr))"><div class="field"><label>时间</label><select id="wishTime"><option value="">全部时间</option><option>今天</option><option>近7天</option><option>近30天</option></select></div><div class="field"><label>渠道名称</label><input id="wishChannelFilter" list="channelOptions" placeholder="搜索渠道名称"></div></div><div class="filterfoot"><button class="btn" onclick="resetWishFilters()">重置</button><button class="btn primary" onclick="renderWishFiles()">查询</button></div></div>
+  <div class="head"><div><h2>Wish 管理</h2><div class="muted">一个 Wish / Block List 文件对应一条导入记录</div></div><div><button class="btn" onclick="openWishImport(true)">批量导入</button> <button class="btn primary" onclick="openWishImport(false)">＋ 导入</button></div></div>
+  <div class="panel"><div class="filters" style="grid-template-columns:repeat(3,minmax(160px,1fr))">
+<div class="field"><label>开始日期</label><input id="wishStartDate" type="date"></div>
+<div class="field"><label>结束日期</label><input id="wishEndDate" type="date"></div>
+<div class="field"><label>渠道名称</label><input id="wishChannelFilter" list="channelOptions" placeholder="搜索渠道名称"></div>
+<div class="field span3"><label>快捷日期</label><div class="quick-dates"><button class="btn sm" onclick="setWishQuickDate(3)">近3天</button><button class="btn sm" onclick="setWishQuickDate(7)">近7天</button><button class="btn sm" onclick="setWishQuickDate(14)">近14天</button><button class="btn sm" onclick="setWishQuickDate(30)">近30天</button><button class="btn sm" onclick="setWishQuickDate(0)">全部时间</button></div></div>
+</div><div class="filterfoot"><button class="btn" onclick="resetWishFilters()">重置</button><button class="btn primary" onclick="renderWishFiles()">查询</button></div></div>
   <div class="panel"><div class="tablehead"><b>导入记录</b><span class="muted">支持 Wish List / Block List</span></div><div class="tablewrap"><table><thead><tr><th>渠道名</th><th>渠道类型</th><th>List 类型</th><th>Wish List（文件名）</th><th>数据条数</th><th>导入人</th><th>导入时间</th><th>导入状态</th><th>操作</th></tr></thead><tbody id="wishFileRows"></tbody></table></div></div>
  </section>
  <section id="appMatch" hidden>
@@ -351,7 +362,7 @@
    <div class="field"><label>时间范围</label><select id="amDays"><option>近3天</option><option>近7天</option><option>近10天</option><option>近15天</option><option>近30天</option></select></div>
    <div class="field"><label>匹配状态（可多选）</label><div class="multi-wrap" id="wrap-amStatus"><button type="button" class="multi-trigger" onclick="toggleMulti('amStatus')"><span id="text-amStatus">请选择</span><span>⌄</span></button><div class="multi-menu"><label class="multi-option"><input type="checkbox" value="Wish" onchange="syncMulti('amStatus')"><span>Wish</span></label><label class="multi-option"><input type="checkbox" value="Block" onchange="syncMulti('amStatus')"><span>Block</span></label><label class="multi-option"><input type="checkbox" value="未知" onchange="syncMulti('amStatus')"><span>未知</span></label><label class="multi-option"><input type="checkbox" value="All" onchange="syncMulti('amStatus')"><span>All</span></label></div></div></div>
   </div><div class="filterfoot"><button class="btn" onclick="resetAppMatch()">重置</button><button class="btn primary" onclick="renderAppMatch()">查询</button></div></div>
-  <div class="panel"><div class="tablehead"><b>查询结果 <span class="muted" id="amCount">示例数据</span></b><button class="btn sm" onclick="exportTable('appMatchRows','App匹配结果.csv')">导出</button></div><div class="tablewrap"><table><thead><tr><th>渠道名称</th><th>渠道类型</th><th>匹配状态</th><th>国家</th><th>Payout</th><th>Clicks</th><th>Install</th><th>CR (%)</th><th>Event</th><th>ER (%)</th><th>Reject</th><th>Reject Rate (%)</th><th>Cost</th><th>Revenue</th><th>ROI (%)</th></tr></thead><tbody id="appMatchRows"></tbody></table></div></div>
+  <div class="panel"><div class="tablehead"><b>查询结果 <span class="muted" id="amCount">示例数据</span></b><button class="btn sm" onclick="exportTable('appMatchRows','App匹配结果.csv')">导出</button></div><div class="tablewrap"><table><thead><tr><th>App ID</th><th>渠道名称</th><th>渠道类型</th><th>匹配状态</th><th>国家</th><th>Payout</th><th>Clicks</th><th>Install</th><th>CR (%)</th><th>Event</th><th>ER (%)</th><th>Reject</th><th>Reject Rate (%)</th><th>Cost</th><th>Revenue</th><th>ROI (%)</th></tr></thead><tbody id="appMatchRows"></tbody></table></div></div>
  </section>
  <section id="wishMatch" hidden>
   <div class="head">
@@ -440,7 +451,7 @@
       <table>
         <thead><tr>
           <th>渠道名称</th><th>渠道类型</th><th>国家</th><th>Fraud</th><th>CR</th><th>单价</th>
-          <th>匹配状态</th><th>关系类型</th><th>App ID</th><th>在投状态</th><th>Offer ID</th>
+          <th>匹配状态</th><th>关系类型</th><th>App ID</th><th>在投状态</th>
           <th>在投渠道名称</th><th>在投渠道类型</th><th>Offer Manage</th><th>部门</th>
         </tr></thead>
         <tbody id="wishMatchRows"></tbody>
@@ -461,6 +472,16 @@
 <div class="field"><label>App</label><select id="app" onchange="dash_refresh()"><option value="">全部 App</option><option>com.game.alpha</option><option>com.shop.beta</option><option>com.video.gamma</option><option>com.finance.delta</option></select></div>
 <div class="field"><label>OS（Offer 配置）</label><select id="os" onchange="dash_refresh()"><option value="">全部 OS</option><option>iOS</option><option>Android</option></select></div>
 <div class="field"><label>PB OS（实际转化设备）</label><select id="pbos" onchange="dash_refresh()"><option value="">全部 PB OS</option><option>iOS</option><option>Android</option></select></div>
+<div class="field"><label>Advertiser</label><select id="advertiser" onchange="dash_refresh()"><option value="">全部 Advertiser</option><option>Advertiser A</option><option>Advertiser B</option><option>Advertiser C</option></select></div>
+<div class="field"><label>Country</label><select id="dashCountry" onchange="dash_refresh()"><option value="">全部 Country</option><option>US</option><option>GB</option><option>DE</option><option>JP</option><option>BR</option></select></div>
+<div class="field"><label>PID</label><select id="pid" onchange="dash_refresh()"><option value="">全部 PID</option><option>PID-1001</option><option>PID-1002</option><option>PID-1003</option></select></div>
+<div class="field"><label>PRT</label><select id="prt" onchange="dash_refresh()"><option value="">全部 PRT</option><option>PRT-A</option><option>PRT-B</option><option>PRT-C</option></select></div>
+<div class="field"><label>投放类型</label><select id="trafficType" onchange="dash_refresh()"><option value="">全部投放类型</option><option>CTV</option><option>CTA</option><option>VTA</option></select></div>
+<div class="field"><label>Offer Manage</label><select id="offerManage" onchange="dash_refresh()"><option value="">全部 Offer Manage</option><option>Offer Alpha</option><option>Offer Beta</option><option>Offer Gamma</option><option>Offer Delta</option></select></div>
+<div class="field"><label>AM</label><select id="am" onchange="dash_refresh()"><option value="">全部 AM</option><option>AM A</option><option>AM B</option><option>AM C</option></select></div>
+<div class="field"><label>负责人</label><select id="dashOwner" onchange="dash_refresh()"><option value="">全部负责人</option><option>林一凡</option><option>王小明</option><option>陈佳</option><option>Sarah</option></select></div>
+<div class="field"><label>接入人</label><select id="accessOwner" onchange="dash_refresh()"><option value="">全部接入人</option><option>林一凡</option><option>王小明</option><option>系统管理员</option></select></div>
+<div class="field"><label>部门</label><select id="department" onchange="dash_refresh()"><option value="">全部部门</option><option>增长业务中心</option><option>海外商务部</option><option>渠道运营部</option><option>效果营销部</option></select></div>
 </div><div class="filterfoot"><button class="btn" onclick="dash_resetFilters()">重置</button><button class="btn primary" onclick="refresh()">查询</button></div></div>
 
 <div class="section-title" style="padding-left:2px;border:0"><b>01　整体经营概览</b><span class="muted">资源规模 · 业务规模 · 收益效率 · 环比变化</span></div>
@@ -481,7 +502,7 @@
 <div class="section-title" style="padding:10px 2px 12px;border:0"><b>04　资源供需与覆盖分析</b><span class="muted">左侧资源供需交叉图 · 右侧 Wish App Top10</span></div>
 <div class="supply-ranking-grid">
  <div class="panel"><div class="section-body">
-  <div class="toolbar"><div class="field"><label>分析维度</label><select id="supplyDim" onchange="dash_renderSupply()"><option>App</option><option>国家</option><option>渠道类型</option><option>OS</option><option>PB OS</option></select></div><span class="note">左圆：渠道资源；右圆：预算需求；重叠：匹配数量。覆盖率以预算需求为分母。</span></div>
+  <div class="toolbar"><div class="field"><label>分析维度</label><select id="supplyDim" onchange="dash_renderSupply()"><option>App</option><option>国家</option><option>OS</option></select></div><span class="note">左圆：渠道资源；右圆：预算需求；重叠：匹配数量。覆盖率以预算需求为分母。</span></div>
   <div class="venn-wrap" id="supplyVenn" style="margin-top:14px"></div>
   <div class="supply-stats" id="supplyStats"></div>
  </div></div>
@@ -546,7 +567,7 @@ function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setT
 function goPage(p){['channelsPage','matchingPage','dashboardPage'].forEach(id=>$(id).hidden=id!==p+'Page');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===p));$('crumb').textContent=p==='channels'?'渠道管理':p==='matching'?'渠道资源匹配':'渠道看板';if(p==='matching')goMatchTab('wishManage');if(p==='dashboard')dash_refresh()}
 function goMatchTab(t){['wishManage','appMatch','wishMatch'].forEach(id=>$(id).hidden=id!==t);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))}
 function badge(v){let c=['高','Wish','导入成功','投放中'].includes(v)?'green':['中','Block','待解析'].includes(v)?'orange':['高风险','失败'].includes(v)?'red':'gray';return `<span class="tag ${c}">${esc(v)}</span>`}
-function renderChannels(){let n=$('fName').value.toLowerCase(),s=$('fStatus').value,t=$('fType').value,m=$('fMmp').value,p=$('fProfit').value,r=$('fRisk').value;let list=channels.filter(c=>(!n||c.name.toLowerCase().includes(n)||c.id.toLowerCase().includes(n))&&(!s||c.status===s)&&(!t||c.type===t)&&(!m||c.mmp.includes(m))&&(!p||c.profit===p)&&(!r||c.risk===r));$('channelRows').innerHTML=list.map(c=>{let i=channels.indexOf(c);return `<tr><td><b>${esc(c.name)}</b><div class="muted">${c.id}</div></td><td>${badge(c.type)}</td><td><button class="countlink" onclick="modal('地区 & 单价 · ${esc(c.name)}','<div class=\\'empty\\'>此初版沿用原渠道模块入口，地区单价编辑组件待下一轮细化。</div>')">${c.prices}</button></td><td>${esc(c.mmp)}</td><td>${badge(c.profit)}</td><td>${badge(c.risk)}</td><td><button class="btn sm" onclick="showPB(${i})">查看</button></td><td>${esc(c.owner)}</td><td>${c.date}</td><td><div class="actions"><button class="btn ghost" onclick="showOperationLogs(${i})">操作记录</button><button class="btn ghost" onclick="showApplicationRecords(${i})">申请记录</button><button class="btn ghost" onclick="openChannel(${i},true)">详情</button><button class="btn ghost" onclick="openChannel(${i},false)">编辑</button><button class="btn ghost" onclick="showChannelData(${i})">数据</button><button class="btn ghost" onclick="dept(${i})">部门分配</button></div></td></tr>`}).join('');$('channelCount').textContent=list.length+' 条';$('shown').textContent=list.length}
+function renderChannels(){let n=$('fName').value.toLowerCase(),s=$('fStatus').value,t=$('fType').value,m=$('fMmp').value,p=$('fProfit').value,r=$('fRisk').value;let list=channels.filter(c=>(!n||c.name.toLowerCase().includes(n)||c.id.toLowerCase().includes(n))&&(!s||c.status===s)&&(!t||c.type===t)&&(!m||c.mmp.includes(m))&&(!p||c.profit===p)&&(!r||c.risk===r));$('channelRows').innerHTML=list.map(c=>{let i=channels.indexOf(c);return `<tr><td><b>${esc(c.name)}</b><div class="muted">${c.id}</div></td><td>${badge(c.type)}</td><td><button class="countlink" onclick="showPriceList(${i})">${(c.priceRows||[]).length||c.prices||0}</button></td><td>${esc(c.mmp)}</td><td>${badge(c.profit)}</td><td>${badge(c.risk)}</td><td><button class="btn sm" onclick="showPB(${i})">查看</button></td><td>${esc(c.owner)}</td><td>${c.date}</td><td><div class="actions"><button class="btn ghost" onclick="showOperationLogs(${i})">操作记录</button><button class="btn ghost" onclick="showApplicationRecords(${i})">申请记录</button><button class="btn ghost" onclick="openChannel(${i},true)">详情</button><button class="btn ghost" onclick="openChannel(${i},false)">编辑</button><button class="btn ghost" onclick="showChannelData(${i})">数据</button><button class="btn ghost" onclick="dept(${i})">部门分配</button></div></td></tr>`}).join('');$('channelCount').textContent=list.length+' 条';$('shown').textContent=list.length}
 function resetFilters(){['fName','fStatus','fType','fMmp','fProfit','fRisk'].forEach(id=>$(id).value='');renderChannels()}
 function showPB(i){let p=channels[i].pb;modal('PB 地址 · '+channels[i].name,`<p><b>Install：</b>${esc(p[0]||'未配置')}</p><p><b>Event：</b>${esc(p[1]||'未配置')}</p><p><b>Reject：</b>${esc(p[2]||'未配置')}</p>`)}
 function dept(i){modal('部门分配 · '+channels[i].name,`<label><input type="checkbox"> 增长业务中心</label><p style="padding-left:22px"><label><input type="checkbox"> 海外商务部</label>　<label><input type="checkbox"> 渠道运营部</label></p><label><input type="checkbox"> 产品中心</label><p><button class="btn primary" onclick="closeModal();toast('部门分配已保存（演示）')">保存分配</button></p>`)}
@@ -633,25 +654,43 @@ function openChannel(i=-1,read=false){
  <div class="field span3"><label>其他信息备注</label><textarea id="cBizNote">${esc(c.bizNote||'')}</textarea></div>
  </div></div></div>`;
  $('drawerBody').innerHTML=basic+biz;
- (c.priceRows?.length?c.priceRows:[{}]).forEach(addPriceRow);(c.pocs?.length?c.pocs:[{}]).forEach(addPocRow);(c.certs||[]).forEach(addCertRow);
+ (c.priceRows?.length?c.priceRows:[{country:'All',app:'All'}]).forEach(addPriceRow);(c.pocs?.length?c.pocs:[{}]).forEach(addPocRow);(c.certs||[]).forEach(addCertRow);
  $('contractUpload').addEventListener('change',e=>$('contractNames').textContent=[...e.target.files].map(f=>f.name).join('、')||'支持 PDF、DOC、DOCX');
  $('drawerFoot').style.display=read?'none':'flex';$('drawerBody').querySelectorAll('input,select,textarea,button').forEach(el=>{if(read)el.disabled=true});
  $('channelDrawer').classList.add('show');
 }
 function closeChannelDrawer(){$('channelDrawer').classList.remove('show')}
-function addPriceRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="国家/地区" value="${esc(v.country||'')}"></td><td><input placeholder="APP" value="${esc(v.app||'')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPI" value="${esc(v.cpi||'')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPA" value="${esc(v.cpa||'')}"></td><td><input placeholder="%" value="${esc(v.cps||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('priceRows').appendChild(tr)}
+function addPriceRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="国家/地区" value="${esc(v.country||'All')}"></td><td><input placeholder="APP" value="${esc(v.app||'All')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPI" value="${esc(v.cpi||'')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPA" value="${esc(v.cpa||'')}"></td><td><input placeholder="%" value="${esc(v.cps||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('priceRows').appendChild(tr)}
+let priceModalIndex=-1;
+function showPriceList(i){
+ priceModalIndex=i;const c=channels[i];const rows=c.priceRows?.length?c.priceRows:[{country:'All',app:'All',cpi:'',cpa:'',cps:''}];
+ const body=`<div class="inline-table"><table><thead><tr><th>国家</th><th>APP</th><th>CPI 单价</th><th>CPA 单价</th><th>CPS 比例</th><th></th></tr></thead><tbody id="modalPriceRows"></tbody></table></div>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" onclick="addModalPriceRow()">＋ Add</button><button class="btn sm" onclick="$('modalPriceImport').click()">⇧ 批量导入</button><input id="modalPriceImport" type="file" accept=".csv,.txt" hidden onchange="importModalPrices(this)"></div>`;
+ modal('地区 & 单价 · '+c.name,body,`<button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="savePriceList()">保存</button>`);
+ rows.forEach(addModalPriceRow);
+}
+function addModalPriceRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="国家/地区" value="${esc(v.country||'All')}"></td><td><input placeholder="APP" value="${esc(v.app||'All')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPI" value="${esc(v.cpi||'')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPA" value="${esc(v.cpa||'')}"></td><td><input placeholder="%" value="${esc(v.cps||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('modalPriceRows').appendChild(tr)}
+function savePriceList(){const rows=[...document.querySelectorAll('#modalPriceRows tr')].map(tr=>{const a=[...tr.querySelectorAll('input')].map(x=>x.value.trim());return{country:a[0]||'All',app:a[1]||'All',cpi:a[2],cpa:a[3],cps:a[4]}});channels[priceModalIndex].priceRows=rows;channels[priceModalIndex].prices=rows.length;closeModal();renderChannels();toast('地区 & 单价已保存（本地演示）')}
+function importModalPrices(input){const f=input.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{const lines=String(reader.result||'').split(/\\r?\\n/).filter(Boolean);const parsed=lines.slice(1).map(line=>line.split(',')).filter(a=>a.length>=2).map(a=>({country:a[0]?.trim()||'All',app:a[1]?.trim()||'All',cpi:a[2]?.trim()||'',cpa:a[3]?.trim()||'',cps:a[4]?.trim()||''}));parsed.forEach(addModalPriceRow);toast('已导入 '+parsed.length+' 行地区单价（请检查后保存）')};reader.readAsText(f);input.value=''}
 function addPocRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="POC 姓名" value="${esc(v.name||'')}"></td><td><input placeholder="邮箱" value="${esc(v.email||'')}"></td><td><input placeholder="电话 / IM" value="${esc(v.other||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('pocRows').appendChild(tr)}
 function addCertRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><select><option>媒体资质</option><option>主体资质</option><option>税务资质</option><option>其他证件</option></select></td><td><input type="file"></td><td><input type="date" value="${esc(v.date||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('certRows').appendChild(tr)}
 function saveChannelDrawer(){let name=$('cName').value.trim(),type=$('cType').value,entity=$('cEntity').value.trim(),owner=$('cOwner').value.trim(),adj=$('cAdjust').checked,rate=$('cRate').value;if(!name||!type||!entity||!owner){toast('请填写必填项：渠道名称、渠道类型、签约主体、负责人');return}if(adj&&(rate===''||+rate<0||+rate>100)){toast('Adjust 开启时，Adjust Rate 必须填写 0-100 之间的数值');return}let priceRows=[...document.querySelectorAll('#priceRows tr')].map(tr=>{let a=[...tr.querySelectorAll('input')].map(x=>x.value);return{country:a[0],app:a[1],cpi:a[2],cpa:a[3],cps:a[4]}}).filter(x=>x.country||x.app);let obj={id:editing<0?'CH-'+Date.now().toString().slice(-6):channels[editing].id,name,type,url:$('cUrl').value,mmp:[...document.querySelectorAll('.mmpCheck:checked')].map(x=>x.value).join(', '),profit:$('cProfit').value,risk:$('cRisk').value,adjust:adj,rate:adj?+rate:null,full:$('cFull').checked,note:$('cNote').value,pb:[$('cPB1').value,$('cPB2').value,$('cPB3').value],entity,owner,partner:$('cPartner').value,pay:$('cPay').value,term:$('cTerm').value,currency:$('cCurrency').value,expiry:$('cExpiry').value,pocs:[...document.querySelectorAll('#pocRows tr')].map(tr=>[...tr.querySelectorAll('input')].map(x=>x.value)),certs:[...document.querySelectorAll('#certRows tr')].map(tr=>({type:tr.querySelector('select').value,date:tr.querySelector('input[type=date]').value})),bizNote:$('cBizNote').value,status:$('cStatus').value,date:editing<0?new Date().toISOString().slice(0,10):channels[editing].date,prices:priceRows.length,priceRows};if(editing<0)channels.unshift(obj);else channels[editing]=obj;closeChannelDrawer();renderChannels();toast('渠道信息已保存（本地演示）')}
 function toggleAdjust(){let on=$('cAdjust').checked;$('cRate').disabled=!on;if(!on)$('cRate').value='';$('adjustText').textContent=on?'开启':'关闭'}
 
 function saveChannel(){let name=$('cName').value.trim(),type=$('cType').value,entity=$('cEntity').value.trim(),owner=$('cOwner').value.trim(),adj=$('cAdjust').checked,rate=$('cRate').value;if(!name||!type||!entity||!owner){toast('请填写必填项：渠道名称、渠道类型、签约主体、负责人');return}if(adj&&(rate===''||+rate<0||+rate>100)){toast('Adjust 开启时，Adjust Rate 必须填写 0-100 之间的数值');return}let c={id:editing<0?'CH-'+Date.now().toString().slice(-6):channels[editing].id,name,type,url:$('cUrl').value,mmp:$('cMmp').value,profit:$('cProfit').value,risk:$('cRisk').value,adjust:adj,rate:adj?+rate:null,full:$('cFull').checked,note:$('cNote').value,pb:[$('cPB1').value,$('cPB2').value,$('cPB3').value],entity,owner,partner:$('cPartner').value,pay:$('cPay').value,term:$('cTerm').value,currency:$('cCurrency').value,expiry:$('cExpiry').value,poc:$('cPoc').value,status:$('cStatus').value,bizNote:$('cBizNote').value,date:editing<0?new Date().toISOString().slice(0,10):channels[editing].date,prices:editing<0?0:channels[editing].prices};if(editing<0)channels.unshift(c);else channels[editing]=c;closeModal();renderChannels();toast('渠道信息已保存（本地演示）')}
-function renderWishFiles(){let q=$('wishChannelFilter').value.toLowerCase();let rows=wishFiles.filter(f=>!q||f.channel.toLowerCase().includes(q));$('wishFileRows').innerHTML=rows.map(f=>`<tr><td>${esc(f.channel)}</td><td>${esc(f.type||'—')}</td><td>${esc(f.listType)}</td><td>📎 ${esc(f.file)}</td><td>${f.rows}</td><td>${esc(f.by)}</td><td>${esc(f.time)}</td><td>${badge(f.status)}</td><td><button class="btn ghost" onclick="downloadWish('${esc(f.file)}')">下载</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">暂无导入记录</td></tr>'}
-function resetWishFilters(){$('wishTime').value='';$('wishChannelFilter').value='';renderWishFiles()}
-function importFiles(input,multi){let arr=[...input.files];if(!arr.length)return;let type=prompt('请选择导入文件类型：输入 Wish 或 Block','Wish');if(!type){input.value='';return}type=type.toLowerCase();if(!['wish','block'].includes(type)){toast('类型请输入 Wish 或 Block');input.value='';return}arr.forEach(f=>{let url=URL.createObjectURL(f);fileBlobs[f.name]=url;wishFiles.unshift({channel:'待关联渠道',type:'待关联',listType:type==='wish'?'Wish List':'Block List',file:f.name,rows:'待解析',by:'当前用户',time:new Date().toLocaleString('zh-CN'),status:'待解析',url})});renderWishFiles();toast(`${multi?'批量':'单个'}导入已接收 ${arr.length} 个文件；解析及渠道关联需后端支持`);input.value=''}
+function renderWishFiles(){
+ let q=$('wishChannelFilter').value.toLowerCase(),start=$('wishStartDate').value,end=$('wishEndDate').value;
+ let rows=wishFiles.filter(f=>{let d=(f.time||'').slice(0,10);return (!q||f.channel.toLowerCase().includes(q))&&(!start||d>=start)&&(!end||d<=end)});
+ $('wishFileRows').innerHTML=rows.map(f=>`<tr><td>${esc(f.channel)}</td><td>${esc(f.type||'—')}</td><td>${esc(f.listType)}</td><td>📎 ${esc(f.file)}</td><td>${f.rows}</td><td>${esc(f.by)}</td><td>${esc(f.time)}</td><td>${badge(f.status)}</td><td><button class="btn ghost" onclick="downloadWish('${esc(f.file)}')">下载</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">暂无导入记录</td></tr>';
+}
+function setWishQuickDate(days){if(!days){$('wishStartDate').value='';$('wishEndDate').value='';return}const end=new Date(),start=new Date();start.setDate(end.getDate()-days+1);$('wishStartDate').value=start.toISOString().slice(0,10);$('wishEndDate').value=end.toISOString().slice(0,10)}
+function resetWishFilters(){$('wishStartDate').value='';$('wishEndDate').value='';$('wishChannelFilter').value='';renderWishFiles()}
+let pendingWishImportMulti=false;
+function openWishImport(multi){pendingWishImportMulti=multi;modal(multi?'批量导入 Wish / Block List':'导入 Wish / Block List',`<div class="field"><label>List 类型</label><select id="wishImportType"><option value="Wish" selected>Wish（默认）</option><option value="Block">Block</option></select></div><div class="field" style="margin-top:12px"><label>选择文件</label><input id="wishImportFiles" type="file" ${multi?'multiple':''} accept=".csv,.xls,.xlsx"></div><div class="muted" style="margin-top:8px">请先选择 List 类型，再选择对应文件。</div>`,`<button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="confirmWishImport()">确认导入</button>`)}
+function confirmWishImport(){const input=$('wishImportFiles'),arr=[...(input?.files||[])];if(!arr.length){toast('请先选择文件');return}const type=$('wishImportType').value;arr.forEach(f=>{let url=URL.createObjectURL(f);fileBlobs[f.name]=url;wishFiles.unshift({channel:'待关联渠道',type:'待关联',listType:type+' List',file:f.name,rows:'待解析',by:'当前用户',time:new Date().toLocaleString('zh-CN'),status:'待解析',url})});closeModal();renderWishFiles();toast(`${pendingWishImportMulti?'批量':'单个'}导入已接收 ${arr.length} 个 ${type} 文件；解析及渠道关联需后端支持`)}
 function downloadWish(name){let f=wishFiles.find(x=>x.file===name);if(f?.url){let a=document.createElement('a');a.href=f.url;a.download=name;a.click()}else toast('演示数据无原始文件；正式环境从文件存储下载')}
 
-function renderAppMatch(){let app=$('amApps').value.split(',').map(x=>x.trim()).filter(Boolean),countries=vals('amCountries'),types=vals('amTypes'),status=vals('amStatus');let rows=appData.filter(r=>(!countries.length||countries.includes(r[3]))&&(!types.length||types.includes(r[1]))&&(!status.length||status.includes('All')||status.includes(r[2]))&&(!app.length||app.some(a=>r[0].toLowerCase().includes(a.toLowerCase())||a.toLowerCase().includes('com.'))));$('appMatchRows').innerHTML=rows.map(r=>`<tr>${r.map((v,i)=>`<td>${i===2?badge(v):v}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="15" class="empty">暂无匹配结果</td></tr>';$('amCount').textContent=rows.length+' 条结果 · '+$('amDays').value}
+function renderAppMatch(){let apps=$('amApps').value.split(/[，,\\n]+/).map(x=>x.trim()).filter(Boolean),countries=vals('amCountries'),types=vals('amTypes'),status=vals('amStatus');let source=appData.filter(r=>(!countries.length||countries.includes(r[3]))&&(!types.length||types.includes(r[1]))&&(!status.length||status.includes('All')||status.includes(r[2])));let rows=[];if(apps.length){apps.forEach((a,i)=>source.forEach(r=>rows.push([a,...r])))}else{source.forEach((r,i)=>rows.push([['com.game.alpha','com.shop.beta','com.video.gamma','com.finance.delta','com.travel.epsilon'][i%5],...r]))}$('appMatchRows').innerHTML=rows.map(r=>`<tr>${r.map((v,i)=>`<td>${i===3?badge(v):esc(v)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="16" class="empty">暂无匹配结果</td></tr>';$('amCount').textContent=rows.length+' 条结果 · '+$('amDays').value}
 function resetAppMatch(){ $('amApps').value='';clearMulti(['amTypes','amCountries','amStatus']);$('amDays').value='近3天';renderAppMatch()}
 function getWishRelation(row){
  const listChannel=row[0],status=row[6],liveChannel=row[10];
@@ -682,12 +721,11 @@ function renderWishMatch(){
  <td><span class="tag gray">${esc(relation)}</span></td>
  <td>${esc(r[7])}</td>
  <td>${badge(r[8])}</td>
- <td>${esc(r[9])}</td>
  <td>${esc(r[10])}</td>
  <td>${badge(r[11])}</td>
  <td><a href="#" onclick="event.preventDefault();modal('Offer Manage · ${esc(r[12])}','<p><b>Offer：</b>${esc(r[12])}</p><p><b>Offer ID：</b>${esc(r[9])}</p><p><b>在投渠道：</b>${esc(r[10])}</p><p class=muted>此处为原型详情入口，正式环境跳转 Offer 管理系统。</p>')">${esc(r[12])}</a></td>
  <td>${esc(r[13])}</td>
- </tr>`).join('')||'<tr><td colspan="15" class="empty">暂无匹配结果</td></tr>';
+ </tr>`).join('')||'<tr><td colspan="14" class="empty">暂无匹配结果</td></tr>';
  $('wmCount').textContent=rows.length+' 条结果';
 }
 function resetWishMatch(){clearMulti(['wmChannels','wmCountries','wmStatuses','wmRelations','wmApps','wmLive']);renderWishMatch()}
@@ -823,7 +861,7 @@ function dash_renderQuality(){
  $('qualityRows').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${r.name}</b></td><td>${r.click.toLocaleString('en-US')}</td><td>${r.install.toLocaleString('en-US')}</td><td>${r.cr}</td><td>${r.event.toLocaleString('en-US')}</td><td>${r.er}</td><td>$${r.payout.toLocaleString('en-US')}</td><td>$${r.revenue.toLocaleString('en-US')}</td><td>${r.roi}%</td><td>${r.reject}</td><td>${r.rejectRate}</td><td class="highlight">+${Math.round(r.delta).toLocaleString('en-US')}</td></tr>`).join('');
 }
 function dash_refresh(){dash_renderMetrics();dash_renderCharts();dash_renderContribution();dash_renderSupply();renderWishAppRanking();dash_renderQuality()}
-function dash_resetFilters(){['period','channel','type','app','os','pbos'].forEach(id=>$(id).value='');$('period').value='7';dash_refresh()}
+function dash_resetFilters(){['period','channel','type','app','os','pbos','advertiser','dashCountry','pid','prt','trafficType','offerManage','am','dashOwner','accessOwner','department'].forEach(id=>$(id).value='');$('period').value='7';dash_refresh()}
 
 
 dash_refresh();
