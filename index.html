@@ -315,11 +315,33 @@
 @media(max-width:900px){.data-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.action-modal{padding:6px}.action-modal .modalcard{width:99vw}}
 
 
+.supply-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.supply-carousel-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px}
+.supply-country-track{cursor:grab;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}
+.supply-country-card{flex:0 0 min(330px,78%);border:1px solid var(--line);border-radius:9px;background:#fff;padding:12px;scroll-snap-align:start}
+.supply-country-card h4{margin:0 0 4px;font-size:14px}
+.supply-country-card .venn-wrap{padding:0;margin:0;min-height:180px;display:flex;align-items:center}
+.supply-country-card .venn-graphic{max-width:100%;height:180px}
+.supply-country-card .supply-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.supply-country-card .supply-stat{padding:7px}
+.supply-country-card .supply-stat b{font-size:15px}
+.supply-os-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.supply-os-card{border:1px solid var(--line);border-radius:9px;padding:12px;min-width:0}
+.supply-os-card h4{margin:0 0 4px}
+.supply-os-card .venn-wrap{padding:0;margin:0;min-height:190px}
+.supply-os-card .venn-graphic{max-width:100%;height:185px}
+.supply-os-card .supply-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.supply-os-card .supply-stat{padding:7px}
+.supply-os-card .supply-stat b{font-size:15px}
+.supply-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+@media(max-width:760px){.supply-os-grid{grid-template-columns:1fr}.supply-country-card{flex-basis:88%}}
 .quick-dates{display:flex;gap:7px;flex-wrap:wrap}
-#dashboardPage .filters{grid-template-columns:repeat(4,minmax(150px,1fr))}
-@media(max-width:1100px){#dashboardPage .filters{grid-template-columns:repeat(3,minmax(130px,1fr))}}
-@media(max-width:760px){#dashboardPage .filters{grid-template-columns:repeat(2,minmax(120px,1fr))}}
-#modalPriceRows input{min-width:100px}
+
+/* V3.4.4: stronger Venn contrast and readable OS KPI cards */
+#dashboardPage .supply-os-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+#dashboardPage .supply-os-metrics .supply-stat{min-width:0;padding:9px 10px;overflow:hidden}
+#dashboardPage .supply-os-metrics .supply-stat small{font-size:11px;line-height:1.4;white-space:normal}
+#dashboardPage .supply-os-metrics .supply-stat b{font-size:18px;line-height:1.25;overflow-wrap:anywhere}
 </style></head>
 <body>
 <div class="app"><aside class="sidebar">
@@ -482,6 +504,7 @@
 <div class="field"><label>负责人</label><select id="dashOwner" onchange="dash_refresh()"><option value="">全部负责人</option><option>林一凡</option><option>王小明</option><option>陈佳</option><option>Sarah</option></select></div>
 <div class="field"><label>接入人</label><select id="accessOwner" onchange="dash_refresh()"><option value="">全部接入人</option><option>林一凡</option><option>王小明</option><option>系统管理员</option></select></div>
 <div class="field"><label>部门</label><select id="department" onchange="dash_refresh()"><option value="">全部部门</option><option>增长业务中心</option><option>海外商务部</option><option>渠道运营部</option><option>效果营销部</option></select></div>
+
 </div><div class="filterfoot"><button class="btn" onclick="dash_resetFilters()">重置</button><button class="btn primary" onclick="refresh()">查询</button></div></div>
 
 <div class="section-title" style="padding-left:2px;border:0"><b>01　整体经营概览</b><span class="muted">资源规模 · 业务规模 · 收益效率 · 环比变化</span></div>
@@ -494,17 +517,33 @@
 </div>
 
 <div class="section-title" style="padding:22px 2px 12px;border:0"><b>03　渠道贡献分析</b><span class="muted">按指标及维度查看各渠道的业务贡献，不自动生成评价结论</span></div>
-<div class="panel"><div class="section-body"><div class="toolbar">
-<div class="field"><label>贡献指标</label><select id="conMetric" onchange="dash_renderContribution()"><option>Revenue</option><option>ROI</option><option>Install</option><option>Event</option><option>Payout</option><option>Click</option></select></div>
-<div class="field"><label>统计维度</label><select id="conDim" onchange="dash_renderContribution()"><option>渠道</option><option>国家</option><option>渠道类型</option><option>OS</option><option>PB OS</option></select></div>
-</div><div class="pie-layout" style="margin-top:14px"><div id="conPie"></div><div id="conLegend" class="pie-legend"></div></div></div></div>
+<div class="panel"><div class="section-body">
+<div class="toolbar"><div class="field"><label>贡献指标</label><select id="conMetric" onchange="dash_renderContribution()"><option>Revenue</option><option>ROI</option><option>Install</option><option>Event</option><option>Payout</option><option>Click</option></select></div><span class="note">固定按照渠道名称统计；统计范围由上方全局筛选条件控制。</span></div>
+<div class="pie-layout" style="margin-top:14px"><div id="conPie"></div><div id="conLegend" class="pie-legend"></div></div></div></div>
 
-<div class="section-title" style="padding:10px 2px 12px;border:0"><b>04　资源供需与覆盖分析</b><span class="muted">左侧资源供需交叉图 · 右侧 Wish App Top10</span></div>
+<div class="section-title" style="padding:10px 2px 12px;border:0"><b>04　资源供需与覆盖分析</b><span class="muted">右侧展示 Wish App Top10</span></div>
 <div class="supply-ranking-grid">
  <div class="panel"><div class="section-body">
-  <div class="toolbar"><div class="field"><label>分析维度</label><select id="supplyDim" onchange="dash_renderSupply()"><option>App</option><option>国家</option><option>OS</option></select></div><span class="note">左圆：渠道资源；右圆：预算需求；重叠：匹配数量。覆盖率以预算需求为分母。</span></div>
-  <div class="venn-wrap" id="supplyVenn" style="margin-top:14px"></div>
-  <div class="supply-stats" id="supplyStats"></div>
+  <div class="supply-toolbar">
+ <div class="tabs" id="supplyTabs">
+  <button class="tab active" data-supply="App" onclick="dash_setSupplyView('App')">App</button>
+  <button class="tab" data-supply="国家" onclick="dash_setSupplyView('国家')">国家</button>
+  <button class="tab" data-supply="OS" onclick="dash_setSupplyView('OS')">OS</button>
+ </div>
+ 
+</div>
+<div id="supplyAppView">
+ <div class="venn-wrap" id="supplyVennApp"></div>
+ <div class="supply-stats" id="supplyStatsApp"></div>
+</div>
+<div id="supplyCountryView" hidden>
+ <div class="supply-carousel-head"><b>预算侧 Top5 国家</b><div><button class="btn sm" onclick="dash_scrollCountries(-1)">‹</button> <button class="btn sm" onclick="dash_scrollCountries(1)">›</button></div></div>
+ <div class="supply-country-track" id="supplyCountryTrack"></div>
+ <div class="supply-stats" id="supplyStatsCountry"></div>
+</div>
+<div id="supplyOSView" hidden>
+ <div class="supply-os-grid" id="supplyOSGrid"></div>
+</div>
  </div></div>
  <div class="panel wish-top-panel"><div class="section-title" style="padding:14px 15px"><b>Wish App Top10</b><span class="muted">按覆盖渠道数排序</span></div><div class="section-body" style="padding-top:8px">
   <div class="scroll"><table><thead><tr><th>排名</th><th>App ID</th><th>Wish 覆盖渠道数</th></tr></thead><tbody id="wishAppRows"></tbody></table></div>
@@ -663,15 +702,17 @@ function closeChannelDrawer(){$('channelDrawer').classList.remove('show')}
 function addPriceRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="国家/地区" value="${esc(v.country||'All')}"></td><td><input placeholder="APP" value="${esc(v.app||'All')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPI" value="${esc(v.cpi||'')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPA" value="${esc(v.cpa||'')}"></td><td><input placeholder="%" value="${esc(v.cps||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('priceRows').appendChild(tr)}
 let priceModalIndex=-1;
 function showPriceList(i){
- priceModalIndex=i;const c=channels[i];const rows=c.priceRows?.length?c.priceRows:[{country:'All',app:'All',cpi:'',cpa:'',cps:''}];
+ priceModalIndex=i;
+ const c=channels[i];
+ const rows=c.priceRows?.length?c.priceRows:[{country:'All',app:'All',cpi:'',cpa:'',cps:''}];
  const body=`<div class="inline-table"><table><thead><tr><th>国家</th><th>APP</th><th>CPI 单价</th><th>CPA 单价</th><th>CPS 比例</th><th></th></tr></thead><tbody id="modalPriceRows"></tbody></table></div>
- <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" onclick="addModalPriceRow()">＋ Add</button><button class="btn sm" onclick="$('modalPriceImport').click()">⇧ 批量导入</button><input id="modalPriceImport" type="file" accept=".csv,.txt" hidden onchange="importModalPrices(this)"></div>`;
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" onclick="addModalPriceRow()">＋ Add</button><button class="btn sm" onclick="$('modalPriceImport').click()">批量导入</button><input id="modalPriceImport" type="file" accept=".csv,.txt" hidden onchange="importModalPrices(this)"></div>`;
  modal('地区 & 单价 · '+c.name,body,`<button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="savePriceList()">保存</button>`);
  rows.forEach(addModalPriceRow);
 }
 function addModalPriceRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="国家/地区" value="${esc(v.country||'All')}"></td><td><input placeholder="APP" value="${esc(v.app||'All')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPI" value="${esc(v.cpi||'')}"></td><td><input type="number" min="0" step="0.01" placeholder="CPA" value="${esc(v.cpa||'')}"></td><td><input placeholder="%" value="${esc(v.cps||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('modalPriceRows').appendChild(tr)}
 function savePriceList(){const rows=[...document.querySelectorAll('#modalPriceRows tr')].map(tr=>{const a=[...tr.querySelectorAll('input')].map(x=>x.value.trim());return{country:a[0]||'All',app:a[1]||'All',cpi:a[2],cpa:a[3],cps:a[4]}});channels[priceModalIndex].priceRows=rows;channels[priceModalIndex].prices=rows.length;closeModal();renderChannels();toast('地区 & 单价已保存（本地演示）')}
-function importModalPrices(input){const f=input.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{const lines=String(reader.result||'').split(/\\r?\\n/).filter(Boolean);const parsed=lines.slice(1).map(line=>line.split(',')).filter(a=>a.length>=2).map(a=>({country:a[0]?.trim()||'All',app:a[1]?.trim()||'All',cpi:a[2]?.trim()||'',cpa:a[3]?.trim()||'',cps:a[4]?.trim()||''}));parsed.forEach(addModalPriceRow);toast('已导入 '+parsed.length+' 行地区单价（请检查后保存）')};reader.readAsText(f);input.value=''}
+function importModalPrices(input){const f=input.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{const lines=String(reader.result||'').split(/\\r?\\n/).filter(Boolean);const parsed=lines.slice(1).map(line=>line.split(',')).filter(a=>a.length>=2).map(a=>({country:a[0]?.trim()||'All',app:a[1]?.trim()||'All',cpi:a[2]?.trim()||'',cpa:a[3]?.trim()||'',cps:a[4]?.trim()||''}));parsed.forEach(addModalPriceRow);toast('已导入 '+parsed.length+' 行，请检查后保存')};reader.readAsText(f);input.value=''}
 function addPocRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input placeholder="POC 姓名" value="${esc(v.name||'')}"></td><td><input placeholder="邮箱" value="${esc(v.email||'')}"></td><td><input placeholder="电话 / IM" value="${esc(v.other||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('pocRows').appendChild(tr)}
 function addCertRow(v={}){let tr=document.createElement('tr');tr.innerHTML=`<td><select><option>媒体资质</option><option>主体资质</option><option>税务资质</option><option>其他证件</option></select></td><td><input type="file"></td><td><input type="date" value="${esc(v.date||'')}"></td><td><button class="btn ghost danger" onclick="this.closest('tr').remove()">删除</button></td>`;$('certRows').appendChild(tr)}
 function saveChannelDrawer(){let name=$('cName').value.trim(),type=$('cType').value,entity=$('cEntity').value.trim(),owner=$('cOwner').value.trim(),adj=$('cAdjust').checked,rate=$('cRate').value;if(!name||!type||!entity||!owner){toast('请填写必填项：渠道名称、渠道类型、签约主体、负责人');return}if(adj&&(rate===''||+rate<0||+rate>100)){toast('Adjust 开启时，Adjust Rate 必须填写 0-100 之间的数值');return}let priceRows=[...document.querySelectorAll('#priceRows tr')].map(tr=>{let a=[...tr.querySelectorAll('input')].map(x=>x.value);return{country:a[0],app:a[1],cpi:a[2],cpa:a[3],cps:a[4]}}).filter(x=>x.country||x.app);let obj={id:editing<0?'CH-'+Date.now().toString().slice(-6):channels[editing].id,name,type,url:$('cUrl').value,mmp:[...document.querySelectorAll('.mmpCheck:checked')].map(x=>x.value).join(', '),profit:$('cProfit').value,risk:$('cRisk').value,adjust:adj,rate:adj?+rate:null,full:$('cFull').checked,note:$('cNote').value,pb:[$('cPB1').value,$('cPB2').value,$('cPB3').value],entity,owner,partner:$('cPartner').value,pay:$('cPay').value,term:$('cTerm').value,currency:$('cCurrency').value,expiry:$('cExpiry').value,pocs:[...document.querySelectorAll('#pocRows tr')].map(tr=>[...tr.querySelectorAll('input')].map(x=>x.value)),certs:[...document.querySelectorAll('#certRows tr')].map(tr=>({type:tr.querySelector('select').value,date:tr.querySelector('input[type=date]').value})),bizNote:$('cBizNote').value,status:$('cStatus').value,date:editing<0?new Date().toISOString().slice(0,10):channels[editing].date,prices:priceRows.length,priceRows};if(editing<0)channels.unshift(obj);else channels[editing]=obj;closeChannelDrawer();renderChannels();toast('渠道信息已保存（本地演示）')}
@@ -785,46 +826,89 @@ function dash_drawChart(id,series){let colors=['#356df3','#15966a','#e99a35'],sv
 function dash_renderCharts(){dash_drawChart('chartA',[{v:[40,52,48,67,60,78,92]},{v:[24,30,29,40,38,52,62]},{v:[8,11,9,15,13,18,20]}]);dash_drawChart('chartB',[{v:[38,44,42,57,54,70,78]},{v:[48,55,53,70,66,82,100]},{v:[25,30,28,38,35,42,48]}])}
 
 function dash_renderContribution(){
- let m=$('conMetric').value,d=$('conDim').value;
- let data=contribution[m].map(x=>[x[0],x[1]]);
- if(d!=='渠道'){
-  let names=d==='国家'?['US','BR','GB','DE','JP']:d==='渠道类型'?['XDJ','DDJ','EMU','激励流量','程序化流量','ZJ']:['iOS','Android'];
-  let base=contribution[m].reduce((a,x)=>a+x[1],0);
-  let weights=names.map((_,i)=>[32,24,18,12,8,6][i]||0);
-  let sum=weights.reduce((a,b)=>a+b,0);
-  data=names.map((n,i)=>[n,Math.round(base*weights[i]/sum)]);
+ const m=$('conMetric').value;
+ const data=contribution[m].map(x=>[x[0],x[1]]);
+ const total=data.reduce((a,x)=>a+x[1],0);
+ const colors=['#356df3','#15966a','#e99a35','#9878e8','#d86b75','#19a6b8'];
+ if(m==='ROI'){
+  $('conPie').innerHTML='<div class="note">ROI 为比率指标，不计算占比。以下按渠道展示各自 ROI 数值。</div>';
+  $('conLegend').innerHTML=data.map((x,i)=>`<div class="pie-legend-item"><span class="label"><i class="pie-swatch" style="background:${colors[i%colors.length]}"></i>${x[0]}</span><b>${x[1]}%</b></div>`).join('');
+  return;
  }
- let total=data.reduce((a,x)=>a+x[1],0);
- let colors=['#356df3','#15966a','#e99a35','#9878e8','#d86b75','#19a6b8'];
  let radius=88,cx=110,cy=110,circ=2*Math.PI*radius,offset=0;
- let arcs=data.map((x,i)=>{
-   let pct=total?x[1]/total:0, dash=pct*circ, gap=circ-dash;
-   let el=`<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${colors[i%colors.length]}" stroke-width="30" stroke-dasharray="${dash} ${gap}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"/>`;
-   offset+=dash;return el;
- }).join('');
- $('conPie').innerHTML=`<svg class="pie-svg" viewBox="0 0 220 220" role="img" aria-label="${m} 按 ${d} 的贡献占比">${arcs}<text x="110" y="103" text-anchor="middle" font-size="12" fill="#8792a3">${m}</text><text x="110" y="126" text-anchor="middle" font-size="19" font-weight="700" fill="#26354e">${m==='ROI'?'%':'总量'}</text></svg>`;
+ const arcs=data.map((x,i)=>{let pct=total?x[1]/total:0,dash=pct*circ,gap=circ-dash;let el=`<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${colors[i%colors.length]}" stroke-width="30" stroke-dasharray="${dash} ${gap}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"/>`;offset+=dash;return el}).join('');
+ $('conPie').innerHTML=`<svg class="pie-svg" viewBox="0 0 220 220" role="img" aria-label="${m} 按渠道名称贡献占比">${arcs}<text x="110" y="103" text-anchor="middle" font-size="12" fill="#8792a3">${m}</text><text x="110" y="126" text-anchor="middle" font-size="19" font-weight="700" fill="#26354e">总量</text></svg>`;
  $('conLegend').innerHTML=data.map((x,i)=>`<div class="pie-legend-item"><span class="label"><i class="pie-swatch" style="background:${colors[i%colors.length]}"></i>${x[0]}</span><b>${(x[1]/total*100).toFixed(1)}%</b></div>`).join('');
 }
-function dash_renderSupply(){
- let d=$('supplyDim').value,rows=dimData[d];
- let supply=rows.reduce((a,r)=>a+r[1],0),demand=rows.reduce((a,r)=>a+r[2],0),overlap=rows.reduce((a,r)=>a+r[3],0),coverage=demand?overlap/demand*100:0,unmatched=Math.max(0,demand-overlap);
- let max=Math.max(supply,demand,1),circ=105,cx=275,cy=125;
- $('supplyVenn').innerHTML=`<svg class="venn-graphic" viewBox="0 0 680 280" role="img" aria-label="${d} 渠道资源与预算需求覆盖关系">
- <defs><clipPath id="rightCircle"><circle cx="390" cy="125" r="105"/></clipPath></defs>
- <circle cx="275" cy="125" r="105" fill="#4f83f5" fill-opacity=".42" stroke="#356df3" stroke-width="2"/>
- <circle cx="390" cy="125" r="105" fill="#21a879" fill-opacity=".38" stroke="#15966a" stroke-width="2"/>
- <circle cx="275" cy="125" r="105" fill="#15966a" fill-opacity=".52" clip-path="url(#rightCircle)"/>
- <text x="220" y="111" text-anchor="middle" font-size="15" fill="#234b9e" font-weight="700">渠道资源</text>
- <text x="220" y="140" text-anchor="middle" font-size="24" fill="#234b9e" font-weight="700">${dash_fmt(supply)}</text>
- <text x="445" y="111" text-anchor="middle" font-size="15" fill="#11734f" font-weight="700">预算需求</text>
- <text x="445" y="140" text-anchor="middle" font-size="24" fill="#11734f" font-weight="700">${dash_fmt(demand)}</text>
- <text x="333" y="115" text-anchor="middle" font-size="12" fill="#174d40" font-weight="700">覆盖</text>
- <text x="333" y="140" text-anchor="middle" font-size="20" fill="#174d40" font-weight="700">${dash_fmt(overlap)}</text>
- <text x="275" y="255" text-anchor="middle" font-size="12" fill="#647187">渠道资源集合</text>
- <text x="390" y="255" text-anchor="middle" font-size="12" fill="#647187">预算需求集合</text>
- </svg>`;
- $('supplyStats').innerHTML=`<div class="supply-stat"><small>预算覆盖率</small><b>${coverage.toFixed(1)}%</b></div><div class="supply-stat"><small>重叠匹配数</small><b>${dash_fmt(overlap)}</b></div><div class="supply-stat"><small>未覆盖预算需求</small><b>${dash_fmt(unmatched)}</b></div>`;
+const supplyGroups={
+ country:[
+  {name:'US',budget:['App1','App6','App7'],matched:['App1']},
+  {name:'BR',budget:['App2','App8','App9'],matched:['App2']},
+  {name:'GB',budget:['App3','App4','App10'],matched:['App3','App4']},
+  {name:'DE',budget:['App11','App12'],matched:['App11']},
+  {name:'JP',budget:['App13','App14','App15'],matched:['App13','App14']}
+ ],
+ os:[
+  {name:'iOS',budget:['App1','App4','App6','App8'],matched:['App1','App4']},
+  {name:'Android',budget:['App2','App3','App7','App9'],matched:['App2','App3']}
+ ]
+};
+const allWishApps=['App1','App2','App3','App4','App5'];
+function dash_supplyStats(target,resource,demand,matched){
+ const pct=demand?matched/demand*100:0;
+ $(target).innerHTML=`<div class="supply-stat"><small>渠道资源数</small><b>${dash_fmt(resource)}</b></div><div class="supply-stat"><small>预算需求数</small><b>${dash_fmt(demand)}</b></div><div class="supply-stat"><small>匹配 App / 覆盖率</small><b>${dash_fmt(matched)} · ${pct.toFixed(1)}%</b></div>`;
 }
+function dash_vennSvg(id,resource,demand,matched){
+ const resourceOnly=Math.max(0,resource-matched);
+ return `<svg class="venn-graphic" viewBox="0 0 440 205" role="img" aria-label="渠道 Wish App 与预算 App 集合交集">
+ <defs><clipPath id="${id}clip"><circle cx="190" cy="91" r="72"/></clipPath></defs>
+ <circle cx="190" cy="91" r="72" fill="#2563EB" fill-opacity=".58" stroke="#1D4ED8" stroke-width="2.5"/>
+ <circle cx="250" cy="91" r="72" fill="#F59E0B" fill-opacity=".58" stroke="#D97706" stroke-width="2.5"/>
+ <circle cx="190" cy="91" r="72" fill="#0F766E" fill-opacity=".82" clip-path="url(#${id}clip)"/>
+ <text x="155" y="80" text-anchor="middle" font-size="12" fill="#173B8A" font-weight="700">渠道 Wish</text>
+ <text x="155" y="101" text-anchor="middle" font-size="20" fill="#173B8A" font-weight="700">${resource}</text>
+ <text x="286" y="80" text-anchor="middle" font-size="12" fill="#8A4B08" font-weight="700">预算 App</text>
+ <text x="286" y="101" text-anchor="middle" font-size="20" fill="#8A4B08" font-weight="700">${demand}</text>
+ <text x="220" y="84" text-anchor="middle" font-size="10" fill="#FFFFFF" font-weight="700">匹配</text>
+ <text x="220" y="102" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">${matched}</text>
+ </svg>`;
+}
+function dash_setSupplyView(dim){
+ ['App','国家','OS'].forEach(x=>{const b=document.querySelector(`[data-supply="${x}"]`);if(b)b.classList.toggle('active',x===dim)});
+ $('supplyAppView').hidden=dim!=='App';$('supplyCountryView').hidden=dim!=='国家';$('supplyOSView').hidden=dim!=='OS';
+ if(dim==='App'){
+  const demand=['App1','App4','App6','App7','App8','App9'];
+  const matched=allWishApps.filter(x=>demand.includes(x)).length;
+  $('supplyVennApp').innerHTML=dash_vennSvg('app',allWishApps.length,demand.length,matched);
+  dash_supplyStats('supplyStatsApp',allWishApps.length,demand.length,matched);
+ }else if(dim==='国家'){
+  const track=$('supplyCountryTrack');
+  track.innerHTML=supplyGroups.country.map((g,i)=>{
+   const matched=g.matched.length,resource=allWishApps.length,demand=g.budget.length;
+   return `<div class="supply-country-card" data-country-index="${i}"><h4>${g.name}</h4><div class="venn-wrap">${dash_vennSvg('country'+i,resource,demand,matched)}</div></div>`;
+  }).join('');
+  dash_updateCountryStats();
+  const countryTrack=$('supplyCountryTrack');
+  if(!countryTrack.dataset.bound){countryTrack.addEventListener('scroll',dash_updateCountryStats,{passive:true});countryTrack.dataset.bound='1'}
+ }else{
+  const grid=$('supplyOSGrid');
+  grid.innerHTML=supplyGroups.os.map((g,i)=>{
+   const matched=g.matched.length,resource=allWishApps.length,demand=g.budget.length;
+   return `<div class="supply-os-card"><h4>${g.name}</h4><div class="venn-wrap">${dash_vennSvg('os'+i,resource,demand,matched)}</div><div class="supply-os-metrics"><div class="supply-stat"><small>渠道资源数</small><b>${dash_fmt(resource)}</b></div><div class="supply-stat"><small>预算需求数</small><b>${dash_fmt(demand)}</b></div><div class="supply-stat"><small>匹配 App 数</small><b>${dash_fmt(matched)}</b></div><div class="supply-stat"><small>预算覆盖率</small><b>${(demand?matched/demand*100:0).toFixed(1)}%</b></div></div></div>`;
+  }).join('');
+ }
+}
+function dash_updateCountryStats(){
+ const track=$('supplyCountryTrack');if(!track)return;
+ const cards=[...track.querySelectorAll('.supply-country-card')];if(!cards.length)return;
+ const index=Math.max(0,Math.min(cards.length-1,Math.round(track.scrollLeft/(cards[0].offsetWidth+12))));
+ const g=supplyGroups.country[index],matched=g.matched.length,demand=g.budget.length;
+ dash_supplyStats('supplyStatsCountry',allWishApps.length,demand,matched);
+ const heading=document.querySelector('#supplyCountryView .supply-carousel-head b');
+ if(heading)heading.textContent=`预算侧 Top5 国家 · ${g.name}`;
+}
+function dash_scrollCountries(direction){$('supplyCountryTrack').scrollBy({left:direction*340,behavior:'smooth'})}
+function dash_renderSupply(){dash_setSupplyView('App')}
 function renderWishAppRanking(){
  const rows=[
  ['com.game.alpha',8],['com.shop.beta',6],['com.video.gamma',5],['com.finance.delta',4],
